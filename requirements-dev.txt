@@ -1,0 +1,11 @@
+# Әзірлеу және CI тәуелділіктері (runtime тәуелділіктерін де қамтиды)
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+coverage==7.18.0
+flake8==7.5.0
+pycodestyle==2.15.0
+pyflakes==4.1.0
+mccabe==0.7.0
+fpdf2==2.9.0
+pip-audit==2.10.1
