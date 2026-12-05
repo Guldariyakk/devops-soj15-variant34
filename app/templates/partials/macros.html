@@ -1,0 +1,53 @@
+{# Қайта қолданылатын UI элементтері #}
+{% macro status_badge(status) -%}
+  <span class="badge badge-{{ STATUS_CSS.get(status, 'muted') }}">{{ STATUS_LABELS.get(status, status) }}</span>
+{%- endmacro %}
+
+{% macro ext_badge(ext) -%}
+  <span class="ext ext-{{ ext }}">{{ ext | upper }}</span>
+{%- endmacro %}
+
+{% macro tone(value) -%}
+  {%- if value is none -%}muted{%- elif value >= OK_THRESHOLD -%}success{%- elif value >= LOW_THRESHOLD -%}warning{%- else -%}danger{%- endif -%}
+{%- endmacro %}
+
+{% macro obar(value, label=None) -%}
+  {% if value is none %}
+    <span class="muted small">{{ label or 'Есептелмеді' }}</span>
+  {% else %}
+  <div class="obar" title="Түпнұсқалық: {{ '%.1f' % value }}%">
+    <svg class="obar-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="t" x="0" y="0" width="100" height="8"/>
+      <rect class="fill-{{ tone(value) }}" x="0" y="0" width="{{ '%.2f' % value }}" height="8"/>
+    </svg>
+    <span class="obar-val {{ tone(value) }}">{{ '%.1f' % value }}%</span>
+  </div>
+  {% endif %}
+{%- endmacro %}
+
+{% macro sbar(value, css='primary') -%}
+  <svg class="obar-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="t" x="0" y="0" width="100" height="8"/>
+    <rect class="fill-{{ css }}" x="0" y="0" width="{{ '%.2f' % (value or 0) }}" height="8"/>
+  </svg>
+{%- endmacro %}
+
+{% macro gauge(value, label='Түпнұсқалық') -%}
+  {% set r = 80 %}{% set c = 502.65 %}
+  {% set v = value if value is not none else 0 %}
+  <div class="gauge" role="img" aria-label="{{ label }}: {{ value|pct }}">
+    <svg viewBox="0 0 190 190">
+      <circle class="g-track" cx="95" cy="95" r="{{ r }}" fill="none" stroke-width="16"/>
+      <circle class="g-val stroke-{{ tone(value) }}" cx="95" cy="95" r="{{ r }}" fill="none" stroke-width="16"
+              stroke-linecap="round" stroke-dasharray="{{ c }}" stroke-dashoffset="{{ '%.2f' % (c * (1 - v / 100)) }}"/>
+    </svg>
+    <div class="gauge-center">
+      <span class="gauge-value">{{ value|pct if value is not none else '—' }}</span>
+      <span class="gauge-label">{{ label }}</span>
+    </div>
+  </div>
+{%- endmacro %}
+
+{% macro field_error(errors, name) -%}
+  {% if errors.get(name) %}<div class="field-error"><svg class="ic"><use href="#i-alert"/></svg>{{ errors[name] }}</div>{% endif %}
+{%- endmacro %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% block title %}{{ work.topic }}{% endblock %}
+{% block heading %}Жұмыс №{{ work.id }}{% endblock %}
+{% block subheading %}Курстық жұмыстың толық ақпараты және тексеру нәтижесі{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <a class="small" href="{{ url_for('web.works') }}"><svg class="ic" width="14" height="14"><use href="#i-arrow-left"/></svg> Курстық жұмыстар тізіміне оралу</a>
+    <h2 class="mt">{{ work.topic }}</h2>
+    <p>{{ work.student_name }} · <span class="chip">{{ work.group_name }}</span> · {{ work.discipline }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-ghost" href="{{ url_for('web.download', work_id=work.id) }}"><svg class="ic"><use href="#i-download"/></svg>Жүктеп алу</a>
+    <form method="post" action="{{ url_for('web.recheck', work_id=work.id) }}">
+      {{ action_form.csrf_token }}
+      <button class="btn btn-ghost" type="submit" data-loading><svg class="ic"><use href="#i-refresh"/></svg>Қайта тексеру</button>
+    </form>
+    <form method="post" action="{{ url_for('web.delete', work_id=work.id) }}" data-confirm="«{{ work.topic }}» жұмысын жоюды растайсыз ба? Жазба мен файл біржола жойылады.">
+      {{ action_form.csrf_token }}
+      <button class="btn btn-soft-danger" type="submit"><svg class="ic"><use href="#i-trash"/></svg>Жою</button>
+    </form>
+  </div>
+</div>
+
+<div class="grid grid-3">
+  <div class="card">
+    <div class="card-head"><div><h3>Тексеру нәтижесі</h3><p>{{ work.result_source }}</p></div>{{ ui.status_badge(work.status) }}</div>
+    {{ ui.gauge(work.originality) }}
+    <div class="result-metrics">
+      <div class="metric"><b class="num {{ ui.tone(work.originality) }}">{{ work.originality|pct }}</b><span>Түпнұсқалық</span></div>
+      <div class="metric"><b class="num">{{ work.similarity|pct }}</b><span>Сәйкестік (ұқсастық)</span></div>
+    </div>
+    <div class="callout callout-{{ 'info' if work.is_checked else 'warning' }} mt">
+      <svg class="ic"><use href="#i-info"/></svg><span>{{ work.check_message }}</span>
+    </div>
+    <p class="small muted mt">Тексерілген уақыты: {{ work.checked_at|kzdate }} · Әдіс: {{ 'Автоматты (TF-IDF)' if work.check_method == 'auto_tfidf' else 'Қолмен тіркелген' }}</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Ең ұқсас жұмыстар</h3><p>Косинустық ұқсастық бойынша (top-3)</p></div></div>
+    {% if work.matches %}
+      {% for m in work.matches %}
+      <div class="match">
+        <span class="match-rank">{{ loop.index }}</span>
+        <div class="match-body">
+          {% if m.matched_work_id %}
+            <a class="cell-title" href="{{ url_for('web.work_detail', work_id=m.matched_work_id) }}">{{ m.matched_topic }}</a>
+          {% else %}<span class="cell-title">{{ m.matched_topic }}</span> <span class="badge badge-muted">жойылған</span>{% endif %}
+          <div class="cell-sub">{{ m.matched_student }}</div>
+          <div class="obar">{{ ui.sbar(m.score, 'danger' if m.score >= 100 - LOW_THRESHOLD else ('warning' if m.score >= 100 - OK_THRESHOLD else 'primary')) }}<span class="obar-val">{{ '%.1f' % m.score }}%</span></div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty"><svg class="ic"><use href="#i-check-circle"/></svg><h3>Сәйкестік жоқ</h3>
+        <p>{% if work.check_method == 'manual' %}Нәтиже сыртқы жүйеден қолмен тіркелген.{% elif not work.is_checked %}Салыстыру жүргізілмеді.{% else %}Басқа жұмыстармен ортақ фрагменттер табылмады.{% endif %}</p></div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Файл туралы</h3><p>Docker Volume: uploads_data</p></div>{{ ui.ext_badge(work.file_ext) }}</div>
+    <dl class="dl">
+      <dt>Бастапқы атауы</dt><dd>{{ work.original_filename }}</dd>
+      <dt>Өлшемі</dt><dd class="num">{{ work.file_size|filesize }}</dd>
+      <dt>Жүктелген күні</dt><dd class="num">{{ work.uploaded_at|kzdate }}</dd>
+      <dt>Сөз саны (токен)</dt><dd class="num">{{ work.word_count }}</dd>
+      <dt>SHA-256</dt><dd class="mono small">{{ work.file_sha256 }}</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="grid grid-2 mt">
+  <form class="card" method="post" action="{{ url_for('web.manual_result', work_id=work.id) }}" novalidate>
+    {{ manual_form.csrf_token }}
+    <div class="card-head"><div><h3>Нәтижені қолмен тіркеу</h3><p>Сыртқы жүйеден алынған түпнұсқалық пайызы</p></div><svg class="ic"><use href="#i-edit"/></svg></div>
+    <div class="form-grid">
+      <div class="field {% if manual_form.originality.errors %}has-error{% endif %}">
+        <label for="originality">Түпнұсқалық (%) <span class="req">*</span></label>
+        <input class="input" type="number" id="originality" name="originality" min="0" max="100" step="0.01" required
+               value="{{ manual_form.originality.raw_data[0] if manual_form.originality.raw_data else '' }}" placeholder="0 – 100">
+        {% for e in manual_form.originality.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="field {% if manual_form.source.errors %}has-error{% endif %}">
+        <label for="source">Нәтиже көзі <span class="req">*</span></label>
+        <input class="input" id="source" name="source" maxlength="150" required list="sources-list"
+               value="{{ manual_form.source.data or '' }}" placeholder="Мысалы: Университеттің антиплагиат жүйесі">
+        <datalist id="sources-list"><option value="Университеттің ресми антиплагиат жүйесі"><option value="Оқытушының сараптамалық бағасы"><option value="StrikePlagiarism.com есебі"></datalist>
+        {% for e in manual_form.source.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <p class="field-hint">Қолмен енгізілген нәтиже автоматты нәтижені алмастырады; мәртебе шектерге сәйкес қайта анықталады.</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit"><svg class="ic"><use href="#i-check"/></svg>Нәтижені сақтау</button></div>
+  </form>
+
+  <div class="card">
+    <div class="card-head"><div><h3>Алынған мәтін</h3><p>Салыстыру үшін қолданылған мәтін үзіндісі</p></div></div>
+    {% if work.has_text %}
+      <div class="text-preview">{{ work.text_content[:2500] }}{% if work.text_content|length > 2500 %} …{% endif %}</div>
+    {% else %}
+      <div class="callout callout-warning"><svg class="ic"><use href="#i-alert"/></svg><span>Құжаттан мәтін алынбады. Сканерленген PDF болса, мәтіндік қабаты бар нұсқасын жүктеңіз.</span></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

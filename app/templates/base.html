@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CourseCheck — курстық жұмыстардың электрондық шлюзі (Антиплагиат)">
+  <title>{% block title %}Басты бет{% endblock %} · {{ APP_NAME }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% include "partials/icons.html" %}
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Негізгі мәзір">
+    <a class="brand" href="{{ url_for('web.index') }}">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="42" height="42">
+      <span class="brand-text"><strong>Course<span>Check</span></strong><small>Антиплагиат жүйесі</small></span>
+    </a>
+    {% set nav = [
+      ('index', 'web.index', 'i-home', 'Басты бет'),
+      ('upload', 'web.upload', 'i-upload', 'Курстық жұмысты жүктеу'),
+      ('works', 'web.works', 'i-list', 'Курстық жұмыстар'),
+      ('results', 'web.results', 'i-shield', 'Тексеру нәтижелері'),
+      ('statistics', 'web.statistics', 'i-chart', 'Статистика'),
+      ('monitoring', 'web.monitoring', 'i-activity', 'Жүйе мониторингі'),
+    ] %}
+    <nav class="nav">
+      <span class="nav-caption">Мәзір</span>
+      {% for key, endpoint, icon, label in nav %}
+      <a class="nav-link {% if active == key %}active{% endif %}" href="{{ url_for(endpoint) }}"
+         {% if active == key %}aria-current="page"{% endif %}>
+        <svg class="ic"><use href="#{{ icon }}"/></svg><span>{{ label }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-card">
+      <svg class="ic"><use href="#i-info"/></svg>
+      <p>Тексеру алгоритмі — <strong>оқу прототипі</strong> (TF-IDF + косинустық ұқсастық). Ресми антиплагиат жүйесінің орнын баспайды.</p>
+    </div>
+    <div class="sidebar-foot">
+      <a href="{{ url_for('health.health') }}" target="_blank" rel="noopener" class="health-link" id="sidebar-health">
+        <span class="dot dot-pending" id="sidebar-health-dot"></span><span id="sidebar-health-text">Жүйе күйі…</span>
+      </a>
+      <small>v{{ APP_VERSION }} · СӨЖ №15 · Нұсқа №34</small>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Мәзірді ашу" aria-controls="sidebar" aria-expanded="false">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>{% block heading %}Басты бет{% endblock %}</h1>
+        <p>{% block subheading %}Курстық жұмыстардың электрондық шлюзі{% endblock %}</p>
+      </div>
+      <form class="top-search" action="{{ url_for('web.works') }}" method="get" role="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" name="q" placeholder="Студент немесе тақырып бойынша іздеу…" aria-label="Іздеу"
+               value="{{ request.args.get('q', '') if active == 'works' else '' }}">
+      </form>
+      <a class="btn btn-primary top-cta" href="{{ url_for('web.upload') }}">
+        <svg class="ic"><use href="#i-upload"/></svg><span>Жұмыс жүктеу</span>
+      </a>
+    </header>
+
+    <div class="toasts" id="toasts" aria-live="polite">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="toast toast-{{ 'error' if category == 'error' else 'success' }}" role="status">
+        <svg class="ic"><use href="#{{ 'i-alert' if category == 'error' else 'i-check-circle' }}"/></svg>
+        <span>{{ message }}</span>
+        <button type="button" class="toast-close" aria-label="Жабу">&times;</button>
+      </div>
+      {% endfor %}
+    </div>
+
+    <main class="content" id="content">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <span>© {{ APP_NAME }} — Курстық жұмыстардың электрондық шлюзі · «DevOps қолданбалы аспектілері», СӨЖ №15</span>
+      <span><a href="{{ url_for('health.health') }}">/health</a> · <a href="{{ url_for('api.get_stats') }}">REST API</a> · <a href="{{ url_for('health.metrics') }}">/metrics</a></span>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal-card">
+    <div class="modal-icon"><svg class="ic"><use href="#i-trash"/></svg></div>
+    <h3 id="confirm-title">Жұмысты жою</h3>
+    <p id="confirm-text">Бұл әрекетті қайтару мүмкін емес.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-modal-cancel>Болдырмау</button>
+      <button type="button" class="btn btn-danger" data-modal-confirm>Иә, жою</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

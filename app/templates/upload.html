@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% block title %}Курстық жұмысты жүктеу{% endblock %}
+{% block heading %}Курстық жұмысты жүктеу{% endblock %}
+{% block subheading %}Жұмысты тіркеу және түпнұсқалықты автоматты тексеру{% endblock %}
+{% block content %}
+<div class="grid grid-side-main">
+  <form class="card" method="post" enctype="multipart/form-data" action="{{ url_for('web.upload') }}"
+        id="upload-form" novalidate data-max-mb="{{ MAX_UPLOAD_MB }}" data-allowed="{{ ALLOWED_EXTENSIONS|join(',') }}">
+    {{ form.csrf_token }}
+    <div class="card-head"><div><h3>Жұмыс туралы мәліметтер</h3><p>Барлық өрістер міндетті</p></div></div>
+    {% if errors.get('form') %}<div class="callout callout-danger"><svg class="ic"><use href="#i-alert"/></svg><span>{{ errors.form }}</span></div><br>{% endif %}
+
+    <div class="form-grid">
+      <div class="field {% if errors.get('student_name') %}has-error{% endif %}">
+        <label for="student_name">Студенттің аты-жөні <span class="req">*</span></label>
+        <input class="input" id="student_name" name="student_name" maxlength="150" required autocomplete="name"
+               placeholder="Мысалы: Сейітқали Айгерім Нұрланқызы" value="{{ request.form.get('student_name', '') }}">
+        {{ ui.field_error(errors, 'student_name') }}
+      </div>
+      <div class="field {% if errors.get('group_name') %}has-error{% endif %}">
+        <label for="group_name">Оқу тобы <span class="req">*</span></label>
+        <input class="input" id="group_name" name="group_name" maxlength="50" required list="groups-list"
+               placeholder="Мысалы: АЖ-22-1" value="{{ request.form.get('group_name', '') }}">
+        <datalist id="groups-list">{% for g in groups %}<option value="{{ g }}">{% endfor %}</datalist>
+        {{ ui.field_error(errors, 'group_name') }}
+      </div>
+      <div class="field full {% if errors.get('topic') %}has-error{% endif %}">
+        <label for="topic">Курстық жұмыстың тақырыбы <span class="req">*</span></label>
+        <input class="input" id="topic" name="topic" maxlength="255" required
+               placeholder="Мысалы: Docker контейнерлері арқылы веб-қосымшаны өрістету" value="{{ request.form.get('topic', '') }}">
+        {{ ui.field_error(errors, 'topic') }}
+      </div>
+      <div class="field full {% if errors.get('discipline') %}has-error{% endif %}">
+        <label for="discipline">Пән <span class="req">*</span></label>
+        <input class="input" id="discipline" name="discipline" maxlength="150" required list="disciplines-list"
+               placeholder="Мысалы: DevOps қолданбалы аспектілері" value="{{ request.form.get('discipline', '') }}">
+        <datalist id="disciplines-list">{% for d in disciplines %}<option value="{{ d }}">{% endfor %}</datalist>
+        {{ ui.field_error(errors, 'discipline') }}
+      </div>
+      <div class="field full {% if errors.get('file') %}has-error{% endif %}">
+        <label for="file">Курстық жұмыс файлы <span class="req">*</span></label>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="file" name="file" accept=".pdf,.docx,.txt" required>
+          <div class="dz-icon"><svg class="ic"><use href="#i-upload"/></svg></div>
+          <div class="dz-title">Файлды осы жерге сүйреп әкеліңіз</div>
+          <div class="dz-sub">немесе <u>компьютерден таңдаңыз</u> · PDF, DOCX, TXT · ең көбі {{ MAX_UPLOAD_MB }} МБ</div>
+          <div class="dz-file" id="dz-file">
+            <span class="ext" id="dz-ext">—</span>
+            <span><span class="name" id="dz-name"></span><br><span class="size" id="dz-size"></span></span>
+            <button type="button" class="icon-btn" id="dz-clear" aria-label="Файлды алып тастау"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+        <div class="field-error" id="dz-error" hidden><svg class="ic"><use href="#i-alert"/></svg><span></span></div>
+        {{ ui.field_error(errors, 'file') }}
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="reset" class="btn btn-ghost" id="reset-btn">Тазарту</button>
+      <button type="submit" class="btn btn-primary" id="submit-btn"><svg class="ic"><use href="#i-shield"/></svg><span>Жүктеу және тексеру</span></button>
+    </div>
+  </form>
+
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><div><h3>Талаптар</h3><p>Файлды жүктемес бұрын</p></div></div>
+      <ul class="list-plain">
+        <li>Рұқсат етілген форматтар: <b>PDF, DOCX, TXT</b>.</li>
+        <li>Файл өлшемі <b>{{ MAX_UPLOAD_MB }} МБ</b>-тан аспауы керек.</li>
+        <li>Файл мазмұны кеңейтіміне сәйкес болуы тиіс (сигнатура тексеріледі).</li>
+        <li>Файл серверде қауіпсіз UUID атауымен, жеке Docker Volume-да сақталады.</li>
+        <li>Сканерленген (мәтінсіз) PDF үшін пайыз есептелмейді.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Тексеру қалай жүреді?</h3></div></div>
+      <ol class="list-plain">
+        <li>Құжаттан мәтін алынады.</li>
+        <li>Мәтін 1–3 сөздік n-грамдарға бөлініп, TF-IDF векторы құрылады.</li>
+        <li>Бұрын жүктелген жұмыстармен косинустық ұқсастық есептеледі.</li>
+        <li>Түпнұсқалық = 100% − ең жоғары ұқсастық.</li>
+      </ol>
+      <div class="callout callout-warning mt"><svg class="ic"><use href="#i-info"/></svg>
+        <span>Бұл — <b>оқу прототипі</b>, коммерциялық антиплагиат жүйесі емес. Ресми нәтижені жұмыс бетінде қолмен тіркеуге болады.</span></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

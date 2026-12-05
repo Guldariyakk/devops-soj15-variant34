@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — {{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block subheading %}HTTP {{ code }}{% endblock %}
+{% block content %}
+<div class="card error-page">
+  <div class="error-code">{{ code }}</div>
+  <h2 class="mt">{{ title }}</h2>
+  <p class="muted mt">{{ message }}</p>
+  <div class="modal-actions">
+    <a class="btn btn-ghost" href="{{ url_for('web.works') }}">Курстық жұмыстар</a>
+    <a class="btn btn-primary" href="{{ url_for('web.index') }}">Басты бетке</a>
+  </div>
+</div>
+{% endblock %}

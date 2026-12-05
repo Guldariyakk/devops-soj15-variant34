@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% block title %}Тексеру нәтижелері{% endblock %}
+{% block heading %}Тексеру нәтижелері{% endblock %}
+{% block subheading %}Түпнұсқалық пен сәйкестік пайыздары, ең ұқсас жұптар{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-head"><div><h3>Мәртебе бойынша сүзгі</h3><p>Тексерілген: {{ summary.checked }} · Пайызсыз: {{ summary.unchecked }}</p></div></div>
+  <div class="pills">
+    <a class="pill {% if not status %}active{% endif %}" href="{{ url_for('web.results') }}">Барлық тексерілгендер <b>{{ summary.checked }}</b></a>
+    {% for s in by_status if s.status in ['accepted', 'review', 'low'] %}
+    <a class="pill {% if status == s.status %}active{% endif %}" href="{{ url_for('web.results', status=s.status) }}">{{ s.label }} <b>{{ s.count }}</b></a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid grid-main-side mt">
+  <div class="card card-flush">
+    <div class="card-head"><div><h3>Тексерілген жұмыстар</h3><p>Түпнұсқалығы ең төмендері жоғарыда</p></div></div>
+    {% if checked %}
+    <div class="table-wrap">
+      <table class="table" id="results-table">
+        <thead><tr><th>Студент</th><th>Тақырып</th><th>Түпнұсқалық</th><th class="hide-sm">Сәйкестік</th><th class="hide-sm">Ең ұқсас жұмыс</th><th>Мәртебе</th></tr></thead>
+        <tbody>
+        {% for w in checked %}
+          <tr>
+            <td><div class="cell-title">{{ w.student_name }}</div><div class="cell-sub"><span class="chip">{{ w.group_name }}</span></div></td>
+            <td><a class="cell-title" href="{{ url_for('web.work_detail', work_id=w.id) }}">{{ w.topic }}</a>
+              <div class="cell-sub">{{ 'Қолмен: ' ~ w.result_source if w.check_method == 'manual' else 'TF-IDF · ' ~ (w.checked_at|kzdate) }}</div></td>
+            <td>{{ ui.obar(w.originality) }}</td>
+            <td class="hide-sm num"><b>{{ w.similarity|pct }}</b></td>
+            <td class="hide-sm">{% if w.matches %}{% set m = w.matches[0] %}
+              <div class="cell-title small">{{ m.matched_student }}</div><div class="cell-sub">{{ m.matched_topic|truncate(48) }}</div>
+              {% else %}<span class="muted small">—</span>{% endif %}</td>
+            <td>{{ ui.status_badge(w.status) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><svg class="ic"><use href="#i-shield"/></svg><h3>Тексерілген жұмыс жоқ</h3><p>Салыстыру үшін кемінде екі мәтіндік жұмыс қажет.</p></div>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><div><h3>Ең ұқсас жұптар</h3><p>Барлық тексерулер бойынша top-10</p></div></div>
+      {% for p in pairs %}
+      <div class="match">
+        <span class="match-rank">{{ loop.index }}</span>
+        <div class="match-body">
+          <div class="cell-title small"><a href="{{ url_for('web.work_detail', work_id=p.work_id) }}">{{ p.work.student_name }}</a> ↔ {{ p.matched_student }}</div>
+          <div class="cell-sub">{{ p.work.topic|truncate(52) }}</div>
+          <div class="obar">{{ ui.sbar(p.score, 'danger' if p.score >= 100 - LOW_THRESHOLD else ('warning' if p.score >= 100 - OK_THRESHOLD else 'primary')) }}<span class="obar-val">{{ '%.1f' % p.score }}%</span></div>
+        </div>
+      </div>
+      {% else %}
+      <p class="muted">Сәйкестіктер әлі анықталмаған.</p>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Пайызы есептелмеген жұмыстар</h3><p>Себебі анық көрсетіледі</p></div></div>
+      {% for w in unchecked %}
+      <div class="legend-row">
+        <span><a class="cell-title small" href="{{ url_for('web.work_detail', work_id=w.id) }}">{{ w.topic|truncate(40) }}</a><br><span class="cell-sub">{{ w.student_name }}</span></span>
+        {{ ui.status_badge(w.status) }}
+      </div>
+      {% else %}
+      <p class="muted">Барлық жұмыстың пайызы есептелген.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
