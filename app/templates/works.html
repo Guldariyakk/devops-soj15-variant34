@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% block title %}Курстық жұмыстар{% endblock %}
+{% block heading %}Курстық жұмыстар{% endblock %}
+{% block subheading %}Іздеу, сүзгілеу, жүктеп алу және жою{% endblock %}
+{% block content %}
+<form class="card filters" method="get" action="{{ url_for('web.works') }}" id="filters-form">
+  <div class="field">
+    <label for="q">Іздеу</label>
+    <input class="input" type="search" id="q" name="q" value="{{ args.q }}" placeholder="Студенттің аты немесе тақырып">
+  </div>
+  <div class="field">
+    <label for="group">Оқу тобы</label>
+    <select class="input" id="group" name="group" data-autosubmit>
+      <option value="">Барлық топтар</option>
+      {% for g in groups %}<option value="{{ g }}" {% if args.group == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="status">Мәртебе</label>
+    <select class="input" id="status" name="status" data-autosubmit>
+      <option value="">Барлық мәртебелер</option>
+      {% for key, label in statuses.items() %}<option value="{{ key }}" {% if args.status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="discipline">Пән</label>
+    <select class="input" id="discipline" name="discipline" data-autosubmit>
+      <option value="">Барлық пәндер</option>
+      {% for d in disciplines %}<option value="{{ d }}" {% if args.discipline == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="sort">Сұрыптау</label>
+    <select class="input" id="sort" name="sort" data-autosubmit>
+      {% for key, label in [('newest','Алдымен жаңалары'),('oldest','Алдымен ескілері'),('orig_asc','Түпнұсқалық ↑'),('orig_desc','Түпнұсқалық ↓'),('student','Студент (А–Я)')] %}
+      <option value="{{ key }}" {% if args.sort == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="filters-actions">
+    <button class="btn btn-primary" type="submit"><svg class="ic"><use href="#i-search"/></svg>Іздеу</button>
+    <a class="btn btn-ghost" href="{{ url_for('web.works') }}"><svg class="ic"><use href="#i-x"/></svg>Тазарту</a>
+  </div>
+</form>
+
+<div class="card card-flush mt">
+  <div class="card-head">
+    <div><h3>Жұмыстар тізімі</h3>
+      <p>Табылды: <b class="num" id="works-total">{{ pagination.total }}</b>
+      {% if args.q or args.group or args.status or args.discipline %}· сүзгі қолданылды{% endif %}</p></div>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('web.upload') }}"><svg class="ic"><use href="#i-upload"/></svg>Жаңа жұмыс</a>
+  </div>
+  {% if works %}
+  <div class="table-wrap">
+    <table class="table" id="works-table">
+      <thead>
+        <tr><th>№</th><th>Студент</th><th>Тақырып және пән</th><th class="hide-sm">Файл</th><th class="hide-sm">Жүктелген күні</th><th>Түпнұсқалық</th><th>Мәртебе</th><th class="hide-sm"></th></tr>
+      </thead>
+      <tbody>
+      {% for w in works %}
+        <tr>
+          <td class="num muted">{{ w.id }}</td>
+          <td><div class="cell-title">{{ w.student_name }}</div><div class="cell-sub"><span class="chip">{{ w.group_name }}</span></div></td>
+          <td><a class="cell-title" href="{{ url_for('web.work_detail', work_id=w.id) }}">{{ w.topic }}</a><div class="cell-sub">{{ w.discipline }}</div></td>
+          <td class="hide-sm"><div class="status-name small">{{ ui.ext_badge(w.file_ext) }}<span class="muted num">{{ w.file_size|filesize }}</span></div></td>
+          <td class="hide-sm num muted">{{ w.uploaded_at|kzdate }}</td>
+          <td>{{ ui.obar(w.originality) }}</td>
+          <td>{{ ui.status_badge(w.status) }}</td>
+          <td class="hide-sm">
+            <div class="cell-actions">
+              <a class="icon-btn" href="{{ url_for('web.work_detail', work_id=w.id) }}" title="Толығырақ" aria-label="Толығырақ"><svg class="ic"><use href="#i-eye"/></svg></a>
+              <a class="icon-btn" href="{{ url_for('web.download', work_id=w.id) }}" title="Жүктеп алу" aria-label="Жүктеп алу"><svg class="ic"><use href="#i-download"/></svg></a>
+              <form method="post" action="{{ url_for('web.delete', work_id=w.id) }}" data-confirm="«{{ w.topic }}» жұмысын ({{ w.student_name }}) жоюды растайсыз ба? Файл да жойылады.">
+                {{ action_form.csrf_token }}
+                <button class="icon-btn danger" type="submit" title="Жою" aria-label="Жою"><svg class="ic"><use href="#i-trash"/></svg></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if pagination.pages > 1 %}
+  <nav class="pagination" aria-label="Беттер">
+    <span class="page-info">{{ pagination.page }} / {{ pagination.pages }} бет</span>
+    <div class="pages">
+      {% set base = dict(args) %}
+      <a class="page-link {% if not pagination.has_prev %}disabled{% endif %}" href="{{ url_for('web.works', page=pagination.prev_num or 1, **base) }}">‹</a>
+      {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}<a class="page-link {% if p == pagination.page %}active{% endif %}" href="{{ url_for('web.works', page=p, **base) }}">{{ p }}</a>
+        {% else %}<span class="page-link disabled">…</span>{% endif %}
+      {% endfor %}
+      <a class="page-link {% if not pagination.has_next %}disabled{% endif %}" href="{{ url_for('web.works', page=pagination.next_num or pagination.pages, **base) }}">›</a>
+    </div>
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty"><svg class="ic"><use href="#i-search"/></svg><h3>Жұмыс табылмады</h3>
+    <p>Іздеу шартын немесе сүзгілерді өзгертіп көріңіз.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

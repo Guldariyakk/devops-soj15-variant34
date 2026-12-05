@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Жоюды растау{% endblock %}
+{% block heading %}Жоюды растау{% endblock %}
+{% block subheading %}Бұл әрекетті қайтару мүмкін емес{% endblock %}
+{% block content %}
+<div class="card error-page">
+  <div class="modal-icon"><svg class="ic"><use href="#i-trash"/></svg></div>
+  <h2>Курстық жұмысты жою</h2>
+  <p class="muted mt">«<b>{{ work.topic }}</b>» ({{ work.student_name }}, {{ work.group_name }}) жұмысы және оның файлы біржола жойылады.</p>
+  <form method="post" action="{{ url_for('web.delete', work_id=work.id) }}" class="modal-actions">
+    {{ form.csrf_token }}
+    <a class="btn btn-ghost" href="{{ url_for('web.work_detail', work_id=work.id) }}">Болдырмау</a>
+    <button class="btn btn-danger" type="submit">Иә, жою</button>
+  </form>
+</div>
+{% endblock %}

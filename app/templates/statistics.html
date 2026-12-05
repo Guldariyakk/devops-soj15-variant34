@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% block title %}Статистика{% endblock %}
+{% block heading %}Статистика{% endblock %}
+{% block subheading %}Топтар, пәндер, мәртебелер және жүктеу динамикасы{% endblock %}
+{% block content %}
+{% set s = data.summary %}
+<section class="grid grid-kpi">
+  <div class="card kpi tone-blue"><div class="kpi-icon"><svg class="ic"><use href="#i-files"/></svg></div>
+    <div><div class="kpi-label">Барлық жұмыстар</div><div class="kpi-value num">{{ s.total }}</div><div class="kpi-hint">{{ data.by_group|length }} оқу тобы</div></div></div>
+  <div class="card kpi tone-violet"><div class="kpi-icon"><svg class="ic"><use href="#i-percent"/></svg></div>
+    <div><div class="kpi-label">Орташа түпнұсқалық</div><div class="kpi-value num">{{ s.avg_originality|pct if s.avg_originality is not none else '—' }}</div><div class="kpi-hint">тексерілген {{ s.checked }} жұмыс</div></div></div>
+  <div class="card kpi tone-amber"><div class="kpi-icon"><svg class="ic"><use href="#i-clock"/></svg></div>
+    <div><div class="kpi-label">Пайызы есептелмеген</div><div class="kpi-value num">{{ s.unchecked }}</div><div class="kpi-hint">мәтін немесе база жоқ</div></div></div>
+  <div class="card kpi tone-red"><div class="kpi-icon"><svg class="ic"><use href="#i-warning"/></svg></div>
+    <div><div class="kpi-label">Түпнұсқалығы төмен</div><div class="kpi-value num">{{ s.low_count }}</div><div class="kpi-hint">&lt; {{ s.low_threshold }}%</div></div></div>
+</section>
+
+<section class="grid grid-3 mt">
+  <div class="card"><div class="card-head"><div><h3>Мәртебелер</h3><p>Жұмыстар саны</p></div></div>
+    <div class="donut-wrap"><div class="chart" data-chart="status"></div><div class="chart-legend" data-legend="status"></div></div></div>
+  <div class="card"><div class="card-head"><div><h3>Түпнұсқалық диапазондары</h3><p>Тексерілген жұмыстар</p></div></div>
+    <div class="chart" data-chart="histogram"></div></div>
+  <div class="card"><div class="card-head"><div><h3>Файл форматтары</h3><p>PDF / DOCX / TXT</p></div></div>
+    <div class="donut-wrap"><div class="chart" data-chart="filetypes"></div><div class="chart-legend" data-legend="filetypes"></div></div></div>
+</section>
+
+<section class="grid grid-2 mt">
+  <div class="card"><div class="card-head"><div><h3>Топтар бойынша орташа түпнұсқалық</h3><p>%, тек тексерілген жұмыстар</p></div></div>
+    <div class="chart" data-chart="groups"></div></div>
+  <div class="card"><div class="card-head"><div><h3>Пәндер бойынша жұмыстар</h3><p>Жұмыстар саны</p></div></div>
+    <div class="chart" data-chart="disciplines"></div></div>
+</section>
+
+<section class="grid grid-main-side mt">
+  <div class="card"><div class="card-head"><div><h3>Жүктеу динамикасы</h3><p>Соңғы 14 күн, күн сайын</p></div></div>
+    <div class="chart" data-chart="timeline"></div></div>
+  <div class="card card-flush"><div class="card-head"><div><h3>Топтар кестесі</h3><p>Саны және орташа түпнұсқалық</p></div></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Оқу тобы</th><th>Жұмыс</th><th>Орташа түпнұсқалық</th></tr></thead>
+      <tbody>
+      {% for g in data.by_group %}
+        <tr><td><a class="chip" href="{{ url_for('web.works', group=g.group) }}">{{ g.group }}</a></td><td class="num">{{ g.count }}</td><td>{{ ui.obar(g.avg_originality, 'Тексерілмеген') }}</td></tr>
+      {% else %}
+        <tr><td colspan="3" class="muted">Деректер жоқ</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

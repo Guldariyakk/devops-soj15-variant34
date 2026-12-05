@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as ui with context %}
+{% block title %}Басты бет{% endblock %}
+{% block heading %}Басты бет{% endblock %}
+{% block subheading %}Курстық жұмыстардың электрондық шлюзі — жалпы көрініс{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h2>Қош келдіңіз, CourseCheck жүйесіне!</h2>
+    <p>Курстық жұмыстарды жүктеңіз, авторды, тақырыпты және түпнұсқалық пайызын тіркеңіз.
+       Жүйе мәтінді бұрын жүктелген жұмыстармен TF-IDF әдісі арқылы салыстырады.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-light" href="{{ url_for('web.upload') }}"><svg class="ic"><use href="#i-upload"/></svg>Жұмыс жүктеу</a>
+    <a class="btn btn-outline" href="{{ url_for('web.works') }}"><svg class="ic"><use href="#i-list"/></svg>Барлық жұмыстар</a>
+  </div>
+</section>
+
+<section class="grid grid-kpi" aria-label="Негізгі көрсеткіштер">
+  <a class="card kpi tone-blue" href="{{ url_for('web.works') }}">
+    <div class="kpi-icon"><svg class="ic"><use href="#i-files"/></svg></div>
+    <div><div class="kpi-label">Барлық жұмыстар</div><div class="kpi-value num" data-kpi="total">{{ summary.total }}</div>
+      <div class="kpi-hint">жүйеде тіркелген курстық жұмыстар</div></div>
+  </a>
+  <a class="card kpi tone-violet" href="{{ url_for('web.results') }}">
+    <div class="kpi-icon"><svg class="ic"><use href="#i-percent"/></svg></div>
+    <div><div class="kpi-label">Орташа түпнұсқалық</div>
+      <div class="kpi-value num">{{ summary.avg_originality|pct if summary.avg_originality is not none else '—' }}</div>
+      <div class="kpi-hint">тек тексерілген жұмыстар бойынша</div></div>
+  </a>
+  <a class="card kpi tone-green" href="{{ url_for('web.results') }}">
+    <div class="kpi-icon"><svg class="ic"><use href="#i-check-circle"/></svg></div>
+    <div><div class="kpi-label">Тексерілген құжаттар</div><div class="kpi-value num">{{ summary.checked }}</div>
+      <div class="kpi-hint">{{ summary.unchecked }} құжат пайызсыз (мәтін/база жоқ)</div></div>
+  </a>
+  <a class="card kpi tone-red" href="{{ url_for('web.results', status='low') }}">
+    <div class="kpi-icon"><svg class="ic"><use href="#i-warning"/></svg></div>
+    <div><div class="kpi-label">Түпнұсқалығы төмен</div><div class="kpi-value num">{{ summary.low_count }}</div>
+      <div class="kpi-hint">түпнұсқалығы {{ LOW_THRESHOLD }}%-дан төмен құжаттар</div></div>
+  </a>
+</section>
+
+<section class="grid grid-3 mt">
+  <div class="card">
+    <div class="card-head"><div><h3>Тексеру мәртебелері</h3><p>Жұмыстардың мәртебе бойынша бөлінуі</p></div></div>
+    <div class="donut-wrap"><div class="chart" data-chart="status"></div><div class="chart-legend" data-legend="status"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h3>Түпнұсқалықтың таралуы</h3><p>Тексерілген жұмыстар, %</p></div></div>
+    <div class="chart" data-chart="histogram"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h3>Жүктеу белсенділігі</h3><p>Соңғы 14 күн</p></div></div>
+    <div class="chart" data-chart="timeline"></div>
+  </div>
+</section>
+
+<section class="grid grid-main-side mt">
+  <div class="card card-flush">
+    <div class="card-head">
+      <div><h3>Соңғы жүктелген жұмыстар</h3><p>Ең соңғы 6 жазба</p></div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('web.works') }}">Барлығын көру</a>
+    </div>
+    {% if recent %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Студент</th><th>Тақырып</th><th class="hide-sm">Жүктелді</th><th>Түпнұсқалық</th><th>Мәртебе</th></tr></thead>
+        <tbody>
+        {% for w in recent %}
+          <tr>
+            <td><div class="cell-title">{{ w.student_name }}</div><div class="cell-sub"><span class="chip">{{ w.group_name }}</span></div></td>
+            <td><a class="cell-title" href="{{ url_for('web.work_detail', work_id=w.id) }}">{{ w.topic }}</a><div class="cell-sub">{{ w.discipline }}</div></td>
+            <td class="hide-sm num muted">{{ w.uploaded_at|kzdate }}</td>
+            <td>{{ ui.obar(w.originality) }}</td>
+            <td>{{ ui.status_badge(w.status) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><svg class="ic"><use href="#i-files"/></svg><h3>Әзірге жұмыс жоқ</h3>
+      <p>Алғашқы курстық жұмысты жүктеңіз.</p>
+      <p class="mt"><a class="btn btn-primary" href="{{ url_for('web.upload') }}">Жұмыс жүктеу</a></p></div>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><div><h3>Жүйе күйі</h3><p>GET /health нәтижесі</p></div>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('web.monitoring') }}">Мониторинг</a></div>
+      {% set checks = health.checks %}
+      {% for key, label, icon in [('application','Веб-қосымша','i-server'),('database','PostgreSQL деректер қоры','i-database'),('storage','Файл қоймасы (Volume)','i-hdd')] %}
+      <div class="legend-row">
+        <span class="status-name small"><svg class="ic"><use href="#{{ icon }}"/></svg>{{ label }}</span>
+        {% if checks[key].status == 'ok' %}<span class="badge badge-success">Қолжетімді</span>
+        {% else %}<span class="badge badge-danger">Қолжетімсіз</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3>Мәртебелер шкаласы</h3><p>Түпнұсқалық шектері</p></div></div>
+      <div class="legend-row"><span>{{ ui.status_badge('accepted') }}</span><span class="muted small">≥ {{ OK_THRESHOLD }}%</span></div>
+      <div class="legend-row"><span>{{ ui.status_badge('review') }}</span><span class="muted small">{{ LOW_THRESHOLD }}–{{ OK_THRESHOLD }}%</span></div>
+      <div class="legend-row"><span>{{ ui.status_badge('low') }}</span><span class="muted small">&lt; {{ LOW_THRESHOLD }}%</span></div>
+      <div class="legend-row"><span>{{ ui.status_badge('no_text') }}</span><span class="muted small">мәтін алынбады</span></div>
+      <div class="legend-row"><span>{{ ui.status_badge('no_reference') }}</span><span class="muted small">база бос</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Жүйе мониторингі{% endblock %}
+{% block heading %}Жүйе мониторингі{% endblock %}
+{% block subheading %}Қосымша, деректер қоры және файл қоймасының күйі (GET /health){% endblock %}
+{% block content %}
+{% set c = health.checks %}
+<div class="page-head">
+  <div>
+    <h2>Сервистер күйі
+      <span class="badge {{ 'badge-success' if health.status == 'ok' else 'badge-danger' }}" id="overall-badge">{{ 'Барлығы жұмыс істейді' if health.status == 'ok' else 'Ақау анықталды' }}</span></h2>
+    <p>HTTP <b id="http-code">{{ http_code }}</b> · Соңғы тексеру: <b id="last-check">{{ health.timestamp }}</b> · әр 10 секунд сайын автоматты жаңартылады</p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" id="refresh-health"><svg class="ic"><use href="#i-refresh"/></svg>Қазір тексеру</button>
+    <a class="btn btn-ghost" href="{{ url_for('health.health') }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>/health</a>
+    <a class="btn btn-ghost" href="{{ url_for('health.metrics') }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chart"/></svg>/metrics</a>
+  </div>
+</div>
+
+<section class="grid grid-3" id="status-cards">
+  <div class="card status-card {{ c.application.status }}" data-check="application">
+    <div class="status-row"><span class="status-name"><span class="kpi-icon tone-blue"><svg class="ic"><use href="#i-server"/></svg></span>Веб-қосымша</span>
+      <span class="badge badge-success" data-badge>Қолжетімді</span></div>
+    <div class="status-meta">
+      <div><span>Нұсқа</span><b>{{ health.version }}</b></div>
+      <div><span>Орта</span><b>{{ health.environment }}</b></div>
+      <div><span>Жұмыс уақыты</span><b data-field="uptime">{{ health.uptime_seconds }} с</b></div>
+      <div><span>Python / PID</span><b data-field="pid">{{ health.python }} / {{ health.pid }}</b></div>
+    </div>
+  </div>
+  <div class="card status-card {{ c.database.status }}" data-check="database">
+    <div class="status-row"><span class="status-name"><span class="kpi-icon tone-violet"><svg class="ic"><use href="#i-database"/></svg></span>PostgreSQL</span>
+      <span class="badge {{ 'badge-success' if c.database.status == 'ok' else 'badge-danger' }}" data-badge>{{ 'Қолжетімді' if c.database.status == 'ok' else 'Қолжетімсіз' }}</span></div>
+    <div class="status-meta">
+      <div><span>Кідіріс (latency)</span><b data-field="db-latency">{{ c.database.latency_ms }} мс</b></div>
+      <div><span>Драйвер</span><b>{{ c.database.engine }}</b></div>
+      <div class="full-row"><span>Нұсқа / қате</span><b data-field="db-info" class="small">{{ c.database.version or c.database.error }}</b></div>
+    </div>
+  </div>
+  <div class="card status-card {{ c.storage.status }}" data-check="storage">
+    <div class="status-row"><span class="status-name"><span class="kpi-icon tone-green"><svg class="ic"><use href="#i-hdd"/></svg></span>Файл қоймасы</span>
+      <span class="badge {{ 'badge-success' if c.storage.status == 'ok' else 'badge-danger' }}" data-badge>{{ 'Қолжетімді' if c.storage.status == 'ok' else 'Қолжетімсіз' }}</span></div>
+    <div class="status-meta">
+      <div><span>Файлдар саны</span><b data-field="files">{{ c.storage.files if c.storage.files is defined else '—' }}</b></div>
+      <div><span>Жазу мүмкіндігі</span><b data-field="writable">{{ 'Иә' if c.storage.writable else 'Жоқ' }}</b></div>
+      <div><span>Бос орын</span><b data-field="free">{{ c.storage.free_mb if c.storage.free_mb is defined else '—' }} МБ</b></div>
+      <div><span>Volume</span><b>uploads_data</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-2 mt">
+  <div class="card">
+    <div class="card-head"><div><h3>/health жауабы (JSON)</h3><p>Docker healthcheck осы эндпоинтті тексереді</p></div></div>
+    <pre class="pre" id="health-json">{{ health|tojson(indent=2) }}</pre>
+  </div>
+  <div class="card">
+    <div class="card-head"><div><h3>Мониторинг командалары</h3><p>Терминалда жоба папкасынан орындаңыз</p></div></div>
+    {% for cmd, hint in [
+      ('./scripts/status.sh', 'Контейнерлер, /health, ДҚ, CPU/RAM, соңғы логтар'),
+      ('docker compose ps', 'Контейнерлер күйі және healthcheck'),
+      ('docker compose logs --tail=50 web', 'Веб-қосымшаның соңғы логтары (JSON)'),
+      ('docker compose logs web | grep -E \'"level": "(ERROR|WARNING)"\'', 'Логтардан қателерді сүзу'),
+      ('docker stats --no-stream', 'CPU және жадты тұтыну'),
+      ('curl -s ' ~ request.host_url ~ 'health | python3 -m json.tool', 'Денсаулық тексерісі'),
+      ('docker compose --profile monitoring up -d', 'Prometheus (:9090) және Grafana (:3000)'),
+    ] %}
+    <div class="cmd"><code>{{ cmd }}<small>{{ hint }}</small></code>
+      <button class="icon-btn" type="button" data-copy="{{ cmd }}" title="Көшіру" aria-label="Көшіру"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if summary %}
+<section class="grid grid-kpi mt">
+  <div class="card kpi tone-blue"><div class="kpi-icon"><svg class="ic"><use href="#i-files"/></svg></div><div><div class="kpi-label">ДҚ-дағы жазбалар</div><div class="kpi-value num">{{ summary.total }}</div></div></div>
+  <div class="card kpi tone-green"><div class="kpi-icon"><svg class="ic"><use href="#i-check-circle"/></svg></div><div><div class="kpi-label">Тексерілген</div><div class="kpi-value num">{{ summary.checked }}</div></div></div>
+  <div class="card kpi tone-amber"><div class="kpi-icon"><svg class="ic"><use href="#i-clock"/></svg></div><div><div class="kpi-label">Пайызсыз</div><div class="kpi-value num">{{ summary.unchecked }}</div></div></div>
+  <div class="card kpi tone-red"><div class="kpi-icon"><svg class="ic"><use href="#i-warning"/></svg></div><div><div class="kpi-label">Түпнұсқалығы төмен</div><div class="kpi-value num">{{ summary.low_count }}</div></div></div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>{% endblock %}

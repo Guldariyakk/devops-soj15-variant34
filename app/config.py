@@ -3,9 +3,12 @@
 Барлық құпиялар мен баптаулар орта айнымалыларынан (.env → docker compose) оқылады.
 """
 import os
+from datetime import timedelta, timezone
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Қазақстан уақыты (2024 жылдан бастап бірыңғай UTC+5)
+KZ_TZ = timezone(timedelta(hours=5), "UTC+5")
 
 
 def _int(name: str, default: int) -> int:
