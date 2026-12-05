@@ -1,0 +1,110 @@
+[
+  {
+    "key": "A",
+    "student_name": "Сейітқали Айгерім Нұрланқызы",
+    "group_name": "АЖ-22-1",
+    "topic": "Docker контейнерлері арқылы веб-қосымшаны өрістету",
+    "discipline": "DevOps қолданбалы аспектілері",
+    "file": "documents/01_seitqali_docker.pdf",
+    "expected": "no_reference (алғашқы жұмыс — салыстыру базасы жоқ)"
+  },
+  {
+    "key": "B",
+    "student_name": "Нұрланов Арман Серікұлы",
+    "group_name": "АЖ-22-1",
+    "topic": "GitHub Actions негізінде CI/CD конвейерін құру",
+    "discipline": "DevOps қолданбалы аспектілері",
+    "file": "documents/02_nurlanov_cicd.docx",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "C",
+    "student_name": "Омарова Динара Ерланқызы",
+    "group_name": "АҚ-21-2",
+    "topic": "Веб-қосымшаларды SQL-инъекция шабуылдарынан қорғау әдістері",
+    "discipline": "Ақпараттық қауіпсіздік",
+    "file": "documents/03_omarova_sqli.txt",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "D",
+    "student_name": "Тоқтаров Ерлан Бауыржанұлы",
+    "group_name": "БҚ-22-3",
+    "topic": "Python және Flask көмегімен REST API әзірлеу",
+    "discipline": "Веб-бағдарламалау",
+    "file": "documents/04_toqtarov_restapi.pdf",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "E",
+    "student_name": "Жұмабекова Әсел Маратқызы",
+    "group_name": "ЕТ-21-1",
+    "topic": "Kubernetes кластерінде микросервистерді басқару",
+    "discipline": "Бұлттық технологиялар",
+    "file": "documents/05_zhumabekova_k8s.docx",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "F",
+    "student_name": "Қасымов Нұрсұлтан Асқарұлы",
+    "group_name": "АҚ-21-2",
+    "topic": "Желілік трафикті талдау және шабуылдарды анықтау жүйелері",
+    "discipline": "Ақпараттық қауіпсіздік",
+    "file": "documents/06_qasymov_ids.txt",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "G",
+    "student_name": "Әбдірахманова Мадина Қайратқызы",
+    "group_name": "БҚ-22-3",
+    "topic": "PostgreSQL деректер қорының өнімділігін оңтайландыру",
+    "discipline": "Деректер қоры",
+    "file": "documents/07_abdirakhmanova_postgres.pdf",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "H",
+    "student_name": "Бекболатов Дәулет Нұржанұлы",
+    "group_name": "ЕТ-21-1",
+    "topic": "Машиналық оқыту әдістерімен спам хаттарды анықтау",
+    "discipline": "Жасанды интеллект негіздері",
+    "file": "documents/08_bekbolatov_spam.docx",
+    "expected": "accepted (түпнұсқа жұмыс)"
+  },
+  {
+    "key": "I",
+    "student_name": "Серікбаев Алихан Төлегенұлы",
+    "group_name": "АЖ-22-2",
+    "topic": "Контейнерлеу технологиясы арқылы қосымшаны жариялау",
+    "discipline": "DevOps қолданбалы аспектілері",
+    "file": "documents/09_serikbaev_containers.docx",
+    "expected": "low (A жұмысының толық көшірмесі)"
+  },
+  {
+    "key": "J",
+    "student_name": "Ермекова Аружан Дәуренқызы",
+    "group_name": "АЖ-22-2",
+    "topic": "GitLab CI және GitHub Actions арқылы автоматтандырылған жинақтау",
+    "discipline": "DevOps қолданбалы аспектілері",
+    "file": "documents/10_ermekova_gitlab.txt",
+    "expected": "review/low (B жұмысының жартысы көшірілген)"
+  },
+  {
+    "key": "K",
+    "student_name": "Мұхтаров Санжар Ғаниұлы",
+    "group_name": "АҚ-21-2",
+    "topic": "Веб-қосымшалардағы инъекциялық осалдықтар және олардың алдын алу",
+    "discipline": "Ақпараттық қауіпсіздік",
+    "file": "documents/11_mukhtarov_injection.pdf",
+    "expected": "review/accepted (C жұмысының бірнеше сөйлемі қайталанған)"
+  },
+  {
+    "key": "L",
+    "student_name": "Ахметжанова Томирис Болатқызы",
+    "group_name": "БҚ-22-3",
+    "topic": "Ақпараттық жүйелерді жобалау: сканерленген нұсқа",
+    "discipline": "Ақпараттық жүйелерді жобалау",
+    "file": "documents/12_akhmetzhanova_scan.pdf",
+    "expected": "no_text (мәтіндік қабаты жоқ PDF)"
+  }
+]
