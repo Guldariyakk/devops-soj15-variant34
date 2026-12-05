@@ -1,0 +1,42 @@
+flowchart LR
+    user(["👩‍🎓 Пайдаланушы<br/>(студент / оқытушы)"])
+    browser["🌐 Веб-браузер<br/>HTML5 · CSS3 · JS"]
+
+    subgraph gh["GitHub"]
+        repo[("📦 GitHub Repository<br/>main · feature/*")]
+        actions["⚙️ GitHub Actions CI/CD<br/>Flake8 → Pytest + PostgreSQL →<br/>Docker build → /health smoke → Trivy"]
+    end
+
+    subgraph host["MacBook (ARM64) · Docker Desktop · Docker Compose — жоба: coursecheck"]
+        subgraph front["frontend_network (bridge)"]
+            web["🐍 web: Flask + Gunicorn<br/>appuser (UID 10001)<br/>Веб-беттер · REST API /api/v1<br/>/health · /metrics"]
+            prom["📈 Prometheus<br/>(profile: monitoring)"]
+            graf["📊 Grafana<br/>(profile: monitoring)"]
+        end
+        subgraph back["backend_network (internal: true — сыртқа шығу жоқ)"]
+            db[("🐘 db: PostgreSQL 17<br/>порт сыртқа ашылмаған")]
+        end
+        pgvol[("💾 postgres_data<br/>Docker Volume")]
+        upvol[("📁 uploads_data<br/>Docker Volume")]
+        hc{{"❤️ Docker healthcheck<br/>pg_isready · GET /health"}}
+        scripts["🛠 Bash: deploy.sh · status.sh ·<br/>test.sh · security-audit.sh"]
+        backup["🗄 backup.sh / restore.sh<br/>pg_dump + tar + SHA-256"]
+        bdir[("backups/<br/>coursecheck_backup_YYYY-MM-DD_HH-MM-SS.tar.gz")]
+    end
+
+    user --> browser
+    browser -- "HTTP :8085 → :8000" --> web
+    web -- "SQLAlchemy (psycopg3)" --> db
+    db --- pgvol
+    web --- upvol
+    hc -.-> web
+    hc -.-> db
+    prom -- "scrape /metrics" --> web
+    graf --> prom
+    scripts -.-> web
+    scripts -.-> db
+    backup -- "pg_dump" --> db
+    backup -- "tar uploads" --> upvol
+    backup --> bdir
+    repo -- "push / pull_request" --> actions
+    actions -. "сынақтан өткен образ" .-> host

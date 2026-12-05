@@ -1,0 +1,38 @@
+# --- Құпиялар (secrets) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit*.xml
+.mypy_cache/
+
+# --- Жүктелген файлдар мен резервтік көшірмелер ---
+uploads/
+instance/
+backups/*
+!backups/.gitkeep
+!backups/README.md
+
+# --- Уақытша және жүйелік файлдар ---
+.DS_Store
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
+node_modules/
+trivy-report*.json
+docs/report/~$*
