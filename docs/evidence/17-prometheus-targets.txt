@@ -1,0 +1,45 @@
+# Prometheus тексерісі: 2026-12-06 04:04:17 +0500
+$ docker compose --profile monitoring ps
+SERVICE      IMAGE                                                                                               STATUS                    PORTS
+db           postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73   Up 20 minutes (healthy)   
+prometheus   prom/prometheus:v3.16.0                                                                             Up About a minute         127.0.0.1:9090->9090/tcp
+web          coursecheck-web:1.0.0                                                                               Up 27 minutes (healthy)   127.0.0.1:8085->8000/tcp
+
+$ curl -s http://127.0.0.1:9090/api/v1/targets
+  job=coursecheck-web url=http://web:8000/metrics health=up lastScrape=2026-12-05T23:04:14
+  job=prometheus url=http://localhost:9090/metrics health=up lastScrape=2026-12-05T23:04:16
+
+PromQL: up
+   up {'app': 'coursecheck', 'env': 'local'} 1
+   up {} 1
+
+PromQL: coursecheck_database_up
+   coursecheck_database_up {'app': 'coursecheck', 'env': 'local'} 1
+
+PromQL: coursecheck_storage_up
+   coursecheck_storage_up {'app': 'coursecheck', 'env': 'local'} 1
+
+PromQL: coursecheck_works_total
+   coursecheck_works_total {'app': 'coursecheck', 'env': 'local'} 13
+
+PromQL: coursecheck_works_checked
+   coursecheck_works_checked {'app': 'coursecheck', 'env': 'local'} 11
+
+PromQL: coursecheck_works_low_originality
+   coursecheck_works_low_originality {'app': 'coursecheck', 'env': 'local'} 2
+
+PromQL: coursecheck_originality_average_percent
+   coursecheck_originality_average_percent {'app': 'coursecheck', 'env': 'local'} 81
+
+PromQL: sum by (status) (coursecheck_http_requests_total)
+    {'status': '200'} 165
+    {'status': '404'} 5
+    {'status': '503'} 6
+    {'status': '400'} 6
+    {'status': '401'} 2
+    {'status': '413'} 2
+    {'status': '201'} 2
+    {'status': '302'} 1
+
+PromQL: histogram_quantile(0.95, sum by (le) (rate(coursecheck_http_request_duration_seconds_bucket[5m])))
+    {} 4.781188509781981
