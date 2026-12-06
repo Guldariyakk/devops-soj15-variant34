@@ -1,0 +1,8 @@
+$ docker compose logs web | grep -E "\"level\": \"(WARNING|ERROR)\""
+web-1  | {"ts": "2026-12-05T22:42:15.252+00:00", "level": "WARNING", "logger": "coursecheck", "msg": "http_request", "request_id": "eda9a66fdc16438c", "method": "GET", "path": "/works/9999", "status": 404, "duration_ms": 212.98, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:15.539+00:00", "level": "WARNING", "logger": "coursecheck", "msg": "http_request", "request_id": "61e2e93cf99742b1", "method": "GET", "path": "/nonexistent-page", "status": 404, "duration_ms": 99.38, "remote_addr": "172.22.0.1"}
+
+$ docker compose logs web | grep "\"status\": 404" | wc -l
+       2
+
+$ docker compose logs db | grep -E "ERROR|FATAL" | tail -5

@@ -1,0 +1,33 @@
+$ docker compose logs --tail=25 web
+web-1  | [2026-12-06 03:36:54 +0500] [1] [INFO] Starting gunicorn 27.0.1
+web-1  | {"ts": "2026-12-05T22:36:55.101+00:00", "level": "INFO", "logger": "coursecheck", "msg": "database_ready"}
+web-1  | [2026-12-06 03:36:55 +0500] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+web-1  | [2026-12-06 03:36:55 +0500] [1] [INFO] Using worker: gthread
+web-1  | [2026-12-06 03:36:55 +0500] [15] [INFO] Booting worker with pid: 15
+web-1  | [2026-12-06 03:36:55 +0500] [16] [INFO] Booting worker with pid: 16
+web-1  | {"ts": "2026-12-05T22:42:05.902+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "23ff388997b5493d", "method": "GET", "path": "/", "status": 200, "duration_ms": 3528.68, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:10.708+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "e019e73dd71b44fa", "method": "GET", "path": "/works", "status": 200, "duration_ms": 4086.75, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:11.508+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "7ac5f42c971d421f", "method": "GET", "path": "/", "status": 200, "duration_ms": 606.9, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:11.896+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "aa24b30a02d246c6", "method": "GET", "path": "/works", "status": 200, "duration_ms": 232.21, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:12.181+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "cb54a541125f443f", "method": "GET", "path": "/", "status": 200, "duration_ms": 214.23, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:12.298+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "deab6d5341d449b5", "method": "GET", "path": "/works", "status": 200, "duration_ms": 44.59, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:12.764+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "4ce1c5a045e84ea1", "method": "GET", "path": "/", "status": 200, "duration_ms": 359.59, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:13.338+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "2fc85b4251d94875", "method": "GET", "path": "/works", "status": 200, "duration_ms": 497.04, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:13.673+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "1260d64c14404275", "method": "GET", "path": "/", "status": 200, "duration_ms": 225.24, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:14.228+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "021e77e1d9ae4e40", "method": "GET", "path": "/works", "status": 200, "duration_ms": 341.46, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:14.726+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "6047b954478d4a3e", "method": "GET", "path": "/", "status": 200, "duration_ms": 305.82, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:14.914+00:00", "level": "INFO", "logger": "coursecheck", "msg": "http_request", "request_id": "5c61cb3c33164f00", "method": "GET", "path": "/works", "status": 200, "duration_ms": 78.15, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:15.252+00:00", "level": "WARNING", "logger": "coursecheck", "msg": "http_request", "request_id": "eda9a66fdc16438c", "method": "GET", "path": "/works/9999", "status": 404, "duration_ms": 212.98, "remote_addr": "172.22.0.1"}
+web-1  | {"ts": "2026-12-05T22:42:15.539+00:00", "level": "WARNING", "logger": "coursecheck", "msg": "http_request", "request_id": "61e2e93cf99742b1", "method": "GET", "path": "/nonexistent-page", "status": 404, "duration_ms": 99.38, "remote_addr": "172.22.0.1"}
+
+$ docker compose logs --tail=10 db
+db-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+db-1  | 
+db-1  | 2026-12-06 03:28:55.270 +05 [1] LOG:  starting PostgreSQL 17.12 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-12-06 03:28:55.281 +05 [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-12-06 03:28:55.284 +05 [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-12-06 03:28:55.312 +05 [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-06 03:28:55.407 +05 [29] LOG:  database system was shut down at 2026-12-06 03:28:27 +05
+db-1  | 2026-12-06 03:28:55.550 +05 [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-06 03:33:55.556 +05 [27] LOG:  checkpoint starting: time
+db-1  | 2026-12-06 03:33:55.857 +05 [27] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.187 s, sync=0.008 s, total=0.309 s; sync files=3, longest=0.004 s, average=0.003 s; distance=0 kB, estimate=0 kB; lsn=0/19AC6D8, redo lsn=0/19AC680

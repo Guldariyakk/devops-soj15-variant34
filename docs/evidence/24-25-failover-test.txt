@@ -1,0 +1,48 @@
+
+==== 1. Қалыпты күй ====
+SERVICE   STATUS
+db        Up 13 minutes (healthy)
+web       Up 6 minutes (healthy)
+HTTP 200 | status=ok | database=ok PostgreSQL 17.12
+2026-12-06 03:42:47 [ OK ] Жүйе жұмыс істейді; ДҚ-дағы жұмыстар: 12
+
+==== 2. PostgreSQL контейнерін тоқтату (тек coursecheck-db) ====
+ Container coursecheck-db-1  Stopping
+ Container coursecheck-db-1  Stopped
+SERVICE   STATUS
+web       Up 6 minutes (healthy)
+
+==== 3. Ақауды анықтау ====
+HTTP 503 | status=error | database=error (psycopg.OperationalError) failed to resolve host 'db': [Errno -2] Name or service not known
+2026-12-06 03:42:54 [ OK ] /health ДҚ ақауын анықтады: HTTP 503 (7 с)
+2026-12-06 03:42:55 [INFO] Басты бет: HTTP 503 (пайдаланушыға «Деректер қоры қолжетімсіз» беті көрсетіледі)
+2026-12-06 03:42:55 [INFO] Docker healthcheck web контейнерін unhealthy деп белгілегенше күтеміз (interval 10s × retries 3)…
+SERVICE   STATUS
+web       Up 6 minutes (unhealthy)
+2026-12-06 03:43:29 [ OK ] Docker healthcheck: web → unhealthy (42 с)
+
+==== 4. Логтардағы қате хабарламалары ====
+web-1  | {"ts": "2026-12-05T22:43:09.302+00:00", "level": "ERROR", "logger": "app.routes.health", "msg": "database_unavailable", "error": "(psycopg.OperationalError) failed to resolve host 'db': [Errno -2] Name or service not known"}
+web-1  | {"ts": "2026-12-05T22:43:09.315+00:00", "level": "WARNING", "logger": "app.routes.health", "msg": "health_check_failed", "database": "error", "storage": "ok"}
+web-1  | {"ts": "2026-12-05T22:43:09.329+00:00", "level": "ERROR", "logger": "coursecheck", "msg": "http_request", "request_id": "54efa844c8aa4e35", "method": "GET", "path": "/health", "status": 503, "duration_ms": 122.28, "remote_addr": "127.0.0.1"}
+web-1  | {"ts": "2026-12-05T22:43:24.189+00:00", "level": "ERROR", "logger": "app.routes.health", "msg": "database_unavailable", "error": "(psycopg.OperationalError) failed to resolve host 'db': [Errno -2] Name or service not known"}
+web-1  | {"ts": "2026-12-05T22:43:24.204+00:00", "level": "WARNING", "logger": "app.routes.health", "msg": "health_check_failed", "database": "error", "storage": "ok"}
+web-1  | {"ts": "2026-12-05T22:43:24.216+00:00", "level": "ERROR", "logger": "coursecheck", "msg": "http_request", "request_id": "933f4df440be4d2c", "method": "GET", "path": "/health", "status": 503, "duration_ms": 272.87, "remote_addr": "127.0.0.1"}
+
+==== 5. PostgreSQL-ді қайта іске қосу ====
+ Container coursecheck-db-1  Starting
+ Container coursecheck-db-1  Started
+2026-12-06 03:43:36 [INFO] 'db' сервисі healthy күйге өткенше күтеміз (ең көбі 120 с)…
+2026-12-06 03:43:43 [ OK ] 'db' — healthy (3 с)
+HTTP 200 | status=ok | database=ok PostgreSQL 17.12
+2026-12-06 03:43:44 [ OK ] /health қайтадан 200 (14 с)
+2026-12-06 03:43:44 [INFO] 'web' сервисі healthy күйге өткенше күтеміз (ең көбі 120 с)…
+2026-12-06 03:43:46 [ OK ] 'web' — healthy (0 с)
+
+==== 6. Қалпына келуді тексеру ====
+SERVICE   STATUS
+db        Up 15 seconds (healthy)
+web       Up 7 minutes (healthy)
+2026-12-06 03:43:50 [ OK ] Деректер сақталды: 12 жұмыс (тоқтатуға дейін: 12)
+2026-12-06 03:43:52 [ OK ] Басты бет қайтадан HTTP 200
+2026-12-06 03:43:52 [ OK ] ДҚ ІСТЕН ШЫҒУЫН МОДЕЛЬДЕУ АЯҚТАЛДЫ: жүйе толық қалпына келді

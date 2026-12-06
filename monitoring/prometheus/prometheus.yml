@@ -1,0 +1,16 @@
+# Prometheus: CourseCheck web сервисінің /metrics эндпоинтін жинау
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: coursecheck-web
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["web:8000"]
+        labels:
+          app: coursecheck
+          env: local
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

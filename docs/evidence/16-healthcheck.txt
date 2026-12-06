@@ -1,0 +1,45 @@
+$ curl -s http://localhost:8085/health | python3 -m json.tool
+{
+    "checks": {
+        "application": {
+            "status": "ok"
+        },
+        "database": {
+            "engine": "postgresql",
+            "latency_ms": 125.51,
+            "status": "ok",
+            "version": "PostgreSQL 17.12"
+        },
+        "storage": {
+            "exists": true,
+            "files": 12,
+            "free_mb": 189055.7,
+            "status": "ok",
+            "total_mb": 228997.0,
+            "writable": true
+        }
+    },
+    "environment": "production",
+    "host": "5890f00ac03f",
+    "pid": 16,
+    "python": "3.12.16",
+    "service": "CourseCheck",
+    "status": "ok",
+    "timestamp": "2026-12-05T22:41:53+00:00",
+    "uptime_seconds": 299,
+    "version": "1.0.0"
+}
+
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:8085/health/live
+200
+
+$ docker inspect --format "{{json .State.Health}}" coursecheck-web-1
+Status: healthy | FailingStreak: 0
+  2026-12-05T22:41:21 exit 0
+  2026-12-05T22:41:33 exit 0
+  2026-12-05T22:41:48 exit 0
+
+$ docker inspect --format "{{json .State.Health}}" coursecheck-db-1
+Status: healthy
+  2026-12-05T22:41:35 exit 0 
+  2026-12-05T22:41:46 exit 0 
