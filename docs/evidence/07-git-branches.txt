@@ -1,0 +1,32 @@
+# git branch -a (2026-12-06 13:21)
+$ git branch -a
+  feature/backup
+  feature/bash-automation
+  feature/ci-cd
+  feature/database
+  feature/demo-data
+  feature/docker
+* feature/docs
+  feature/monitoring
+  feature/plagiarism-check
+  feature/security
+  feature/testing
+  feature/web-application
+  main
+
+$ git for-each-ref --sort=committerdate refs/heads --format='%(refname:short)  %(objectname:short)  %(committerdate:short)  %(subject)'
+feature/database  b7c14df  2026-12-06  feat(database): add SQLAlchemy models and environment-based config
+feature/plagiarism-check  df61f04  2026-12-06  feat(check): implement text extraction and TF-IDF similarity check
+feature/web-application  35de5ff  2026-12-06  feat(web): add Kazakh dashboard UI, REST API and health endpoints
+feature/docker  f0ab7e8  2026-12-06  feat(docker): containerize app with Gunicorn and PostgreSQL via Compose
+feature/demo-data  97150ec  2026-12-06  feat(demo): add 12 fictional Kazakh course works and idempotent seeder
+feature/testing  5300a21  2026-12-06  test: add 87 pytest tests with isolated PostgreSQL test database
+feature/ci-cd  97954c1  2026-12-06  ci: add GitHub Actions pipeline with lint, tests, Docker smoke test and Trivy
+feature/bash-automation  2d74b0b  2026-12-06  feat(scripts): add deploy.sh and status.sh automation
+feature/backup  ff711d1  2026-12-06  feat(backup): add pg_dump/uploads backup and safe isolated restore
+feature/monitoring  27a1476  2026-12-06  fix(monitoring): pin Grafana plugins and add dashboard/failover screenshots
+feature/security  7fc150f  2026-12-06  fix(monitoring): run Grafana with an init process
+main  0a577df  2026-12-06  Merge branch 'feature/security'
+feature/docs  0fc4480  2026-12-06  docs: add Kazakh README, technical report, defense answers and evidence
+
+Тармақ саны: 13

@@ -1,4 +1,4 @@
-# Жоба құрылымы (Git қадағалайтын файлдар негізінде), 2026-12-06 08:58
+# Жоба құрылымы (Git қадағалайтын файлдар негізінде), 2026-12-06 13:21
 devops-soj15-variant34/
 ├── .github/
 │   └── workflows/
@@ -54,15 +54,107 @@ devops-soj15-variant34/
 │   ├── .gitkeep
 │   └── README.md
 ├── demo_data/
-│   ├── documents/  [12 файл]
-│   ├── sources/  [9 файл]
+│   ├── documents/
+│   │   ├── 01_seitqali_docker.pdf
+│   │   ├── 02_nurlanov_cicd.docx
+│   │   ├── 03_omarova_sqli.txt
+│   │   ├── 04_toqtarov_restapi.pdf
+│   │   ├── 05_zhumabekova_k8s.docx
+│   │   ├── 06_qasymov_ids.txt
+│   │   ├── 07_abdirakhmanova_postgres.pdf
+│   │   ├── 08_bekbolatov_spam.docx
+│   │   ├── 09_serikbaev_containers.docx
+│   │   ├── 10_ermekova_gitlab.txt
+│   │   ├── 11_mukhtarov_injection.pdf
+│   │   └── 12_akhmetzhanova_scan.pdf
+│   ├── sources/
+│   │   ├── A.txt
+│   │   ├── B.txt
+│   │   ├── C.txt
+│   │   ├── D.txt
+│   │   ├── E.txt
+│   │   ├── F.txt
+│   │   ├── G.txt
+│   │   ├── H.txt
+│   │   └── K.txt
 │   ├── manifest.json
 │   └── ui_upload_example.docx
 ├── docs/
-│   ├── evidence/  [28 файл]
-│   ├── screenshots/  [20 файл]
+│   ├── evidence/
+│   │   ├── 01-project-structure.txt
+│   │   ├── 09-deploy-sh.txt
+│   │   ├── 09-scripts-error-handling.txt
+│   │   ├── 09-status-sh.txt
+│   │   ├── 10-docker-build.txt
+│   │   ├── 11-docker-compose-ps.txt
+│   │   ├── 12-docker-volumes.txt
+│   │   ├── 12-volume-persistence.txt
+│   │   ├── 13-actionlint.txt
+│   │   ├── 14-flake8.txt
+│   │   ├── 15-pytest-postgres.txt
+│   │   ├── 16-healthcheck.txt
+│   │   ├── 16-seed-demo.txt
+│   │   ├── 17-docker-logs.txt
+│   │   ├── 17-logs-error-filter.txt
+│   │   ├── 17-prometheus-targets.txt
+│   │   ├── 18-docker-stats.txt
+│   │   ├── 19-backup-tamper-test.txt
+│   │   ├── 19-backup.txt
+│   │   ├── 20-restore-test.txt
+│   │   ├── 21-23-security-audit.txt
+│   │   ├── 21-security-audit-before-fix.txt
+│   │   ├── 21-trivy-image-all-before-fix.txt
+│   │   ├── 22-docker-build-no-pip.txt
+│   │   ├── 24-25-failover-test.txt
+│   │   ├── pip-audit.txt
+│   │   ├── trivy-config.txt
+│   │   ├── trivy-image-all.txt
+│   │   ├── trivy-image-high-critical.txt
+│   │   ├── trivy-image.json
+│   │   └── trivy-summary.txt
+│   ├── report/
+│   │   ├── CourseCheck_SOZh15_technical_report.docx
+│   │   ├── report_content.md
+│   │   └── report_facts.json
+│   ├── screenshots/
+│   │   ├── 02-dashboard-full.png
+│   │   ├── 02-dashboard.png
+│   │   ├── 03-upload-form.png
+│   │   ├── 03-upload-result.png
+│   │   ├── 04-check-results.png
+│   │   ├── 04-work-detail-copy-low.png
+│   │   ├── 04-work-detail-full.png
+│   │   ├── 05-delete-confirm-modal.png
+│   │   ├── 05-works-filter.png
+│   │   ├── 05-works-search.png
+│   │   ├── 05-works-table.png
+│   │   ├── 06-statistics.png
+│   │   ├── 16-monitoring-page.png
+│   │   ├── 17-grafana-dashboard.png
+│   │   ├── 17-prometheus-query.png
+│   │   ├── 17-prometheus-targets.png
+│   │   ├── 20-restored-site.png
+│   │   ├── 24-error-page-db-down.png
+│   │   ├── 24-monitoring-db-down.png
+│   │   ├── 25-monitoring-recovered.png
+│   │   ├── error-404.png
+│   │   ├── evidence-10-docker-build.png
+│   │   ├── evidence-11-compose-ps.png
+│   │   ├── evidence-14-flake8.png
+│   │   ├── evidence-15-pytest.png
+│   │   ├── evidence-17-logs-filter.png
+│   │   ├── evidence-19-backup.png
+│   │   ├── evidence-20-restore.png
+│   │   ├── evidence-21-security-summary.png
+│   │   ├── evidence-21-security.png
+│   │   ├── responsive-mobile-menu.png
+│   │   ├── responsive-mobile.png
+│   │   └── responsive-tablet.png
+│   ├── architecture.html
 │   ├── architecture.md
 │   ├── architecture.mmd
+│   ├── architecture.png
+│   ├── assessment-checklist.md
 │   ├── backup-restore.md
 │   ├── defense-questions.md
 │   ├── monitoring.md
@@ -80,11 +172,13 @@ devops-soj15-variant34/
 │       └── prometheus.yml
 ├── scripts/
 │   ├── backup.sh
+│   ├── build_report.py
 │   ├── deploy.sh
 │   ├── failover-test.sh
 │   ├── generate_demo_docs.py
 │   ├── lib.sh
-│   ├── render_diagrams.py
+│   ├── render_architecture.py
+│   ├── render_evidence.py
 │   ├── restore.sh
 │   ├── security-audit.sh
 │   ├── seed_demo.py
@@ -104,14 +198,14 @@ devops-soj15-variant34/
 ├── .env.example
 ├── .flake8
 ├── .gitignore
-├── Dockerfile
-├── README.md
 ├── docker-compose.yml
 ├── docker-entrypoint.sh
+├── Dockerfile
 ├── gunicorn.conf.py
 ├── pytest.ini
+├── README.md
 ├── requirements-dev.txt
 ├── requirements.txt
 └── wsgi.py
 
-Барлығы: 154 файл (Git-ке қосылатын; .env, .venv, backups/*.tar.gz, uploads/ — .gitignore арқылы шығарылған)
+Барлығы: 178 файл (Git-ке қосылған; .env, .venv, backups/*.tar.gz, uploads/ — .gitignore арқылы шығарылған)
