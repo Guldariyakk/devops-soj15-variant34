@@ -1,0 +1,26 @@
+# Flake8 тексерісі — 2026-12-06 09:31:39 +0500
+$ .venv/bin/flake8 --version
+7.5.0 (mccabe: 0.7.0, pycodestyle: 2.15.0, pyflakes: 4.1.0) CPython 3.12.3 on
+Darwin
+
+$ cat .flake8
+[flake8]
+max-line-length = 120
+max-complexity = 12
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    build,
+    dist,
+    docs,
+    backups
+per-file-ignores =
+    tests/*: E501
+
+$ .venv/bin/flake8 --count --statistics .
+0
+exit code: 0
+
+Тексерілген Python файлдары: 32

@@ -1,0 +1,9 @@
+$ docker compose ps
+NAME                IMAGE                                                                                               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+coursecheck-db-1    postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73   "docker-entrypoint.s…"   db        13 minutes ago   Up 13 minutes (healthy)   
+coursecheck-web-1   coursecheck-web:1.0.0                                                                               "docker-entrypoint.s…"   web       5 minutes ago    Up 5 minutes (healthy)    127.0.0.1:8085->8000/tcp
+
+$ docker compose ps --format "table {{.Service}}	{{.State}}	{{.Health}}	{{.Ports}}"
+SERVICE   STATE     <no value>   PORTS
+db        running   healthy      
+web       running   healthy      127.0.0.1:8085->8000/tcp

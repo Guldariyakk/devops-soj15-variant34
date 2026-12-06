@@ -1,0 +1,55 @@
+# git log (2026-12-06 13:21)
+$ git log --oneline --graph --all
+* 0fc4480 docs: add Kazakh README, technical report, defense answers and evidence
+*   0a577df Merge branch 'feature/security'
+|\  
+| * 7fc150f fix(monitoring): run Grafana with an init process
+| * 600eb53 security: add DevSecOps audit script and remove pip from runtime image
+|/  
+*   4fcf6de Merge branch 'feature/monitoring'
+|\  
+| * 27a1476 fix(monitoring): pin Grafana plugins and add dashboard/failover screenshots
+| * 6e8ebb7 feat(monitoring): add Prometheus/Grafana profile and DB failover test
+|/  
+*   98779a2 Merge branch 'feature/backup'
+|\  
+| * ff711d1 feat(backup): add pg_dump/uploads backup and safe isolated restore
+|/  
+*   23eca8b Merge branch 'feature/bash-automation'
+|\  
+| * 2d74b0b feat(scripts): add deploy.sh and status.sh automation
+|/  
+*   fe859a0 Merge branch 'feature/ci-cd'
+|\  
+| * 97954c1 ci: add GitHub Actions pipeline with lint, tests, Docker smoke test and Trivy
+|/  
+*   e5cacda Merge branch 'feature/testing'
+|\  
+| * 5300a21 test: add 87 pytest tests with isolated PostgreSQL test database
+|/  
+*   1322d27 Merge branch 'feature/demo-data'
+|\  
+| * 97150ec feat(demo): add 12 fictional Kazakh course works and idempotent seeder
+|/  
+*   4d58881 Merge branch 'feature/docker'
+|\  
+| * f0ab7e8 feat(docker): containerize app with Gunicorn and PostgreSQL via Compose
+|/  
+*   c6474f2 Merge branch 'feature/web-application'
+|\  
+| * 35de5ff feat(web): add Kazakh dashboard UI, REST API and health endpoints
+|/  
+*   a72853a Merge branch 'feature/plagiarism-check'
+|\  
+| * df61f04 feat(check): implement text extraction and TF-IDF similarity check
+|/  
+*   6fa307e Merge branch 'feature/database'
+|\  
+| * b7c14df feat(database): add SQLAlchemy models and environment-based config
+|/  
+* 333740d chore: initialize CourseCheck project structure and architecture
+
+$ git log --format='%h %ad %an %s' --date=short main..feature/docs
+0fc4480 2026-12-06 Guldariya Sengirbay docs: add Kazakh README, technical report, defense answers and evidence
+
+Коммит саны (барлық тармақтар): 26

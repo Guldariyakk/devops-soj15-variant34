@@ -1,0 +1,27 @@
+$ docker volume ls --filter name=coursecheck_
+DRIVER    VOLUME NAME
+local     coursecheck_postgres_data
+local     coursecheck_uploads_data
+
+$ docker volume inspect coursecheck_postgres_data
+Name=coursecheck_postgres_data Driver=local Mountpoint=/var/lib/docker/volumes/coursecheck_postgres_data/_data Labels=postgres_data
+$ docker volume inspect coursecheck_uploads_data
+Name=coursecheck_uploads_data Driver=local Mountpoint=/var/lib/docker/volumes/coursecheck_uploads_data/_data Labels=uploads_data
+
+$ docker compose exec web ls -la /app/uploads | head
+total 300
+drwxr-x--- 2 appuser appuser  4096 Dec  6 03:41 .
+drwxr-xr-x 1 root    root     4096 Dec  6 03:26 ..
+-rw-r----- 1 appuser appuser 37497 Dec  6 03:27 00a954017de149bcad835e18133d688e.docx
+-rw-r----- 1 appuser appuser  1842 Dec  6 03:27 19e356b77c4649f9b4b18c30bd13b728.txt
+-rw-r----- 1 appuser appuser 37395 Dec  6 03:27 38cc0df2f7334c96917f5ce35c375e13.docx
+-rw-r----- 1 appuser appuser 29129 Dec  6 03:27 4424c368de844b50a31108dca319cfb3.pdf
+-rw-r----- 1 appuser appuser 37615 Dec  6 03:27 51604804bdd24942a37434aa59d4afd8.docx
+
+$ docker network ls --filter name=coursecheck_
+NETWORK ID     NAME                           DRIVER    SCOPE
+cbbb7cc2e91d   coursecheck_backend_network    bridge    local
+97d101b6d6fc   coursecheck_frontend_network   bridge    local
+
+$ docker network inspect coursecheck_backend_network --format "Internal={{.Internal}}"
+Internal=true Containers=coursecheck-db-1 coursecheck-web-1 

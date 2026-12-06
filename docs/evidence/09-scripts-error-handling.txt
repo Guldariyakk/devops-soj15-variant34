@@ -1,0 +1,24 @@
+$ ./scripts/deploy.sh --unknown
+2026-12-06 03:37:52 [FAIL] Белгісіз параметр: --unknown (көмек: --help)
+exit=1
+
+$ (.env уақытша жоқ) ./scripts/deploy.sh --no-build
+
+==== 1. Docker тексерісі ====
+2026-12-06 03:37:54 [ OK ] Docker 28.3.3, Compose v2.39.2-desktop.1
+
+==== 2. Конфигурация тексерісі ====
+2026-12-06 03:37:54 [FAIL] .env табылмады. Жасаңыз: cp .env.example .env және құпия мәндерді толтырыңыз.
+exit=1
+
+$ ./scripts/status.sh abc
+2026-12-06 03:37:54 [FAIL] Логтар саны сан болуы керек: abc
+exit=1
+
+$ ./scripts/restore.sh --target prod
+2026-12-06 03:37:55 [FAIL] --target тек 'test' немесе 'main' болуы мүмкін
+exit=1
+
+$ ./scripts/backup.sh --verify /nonexistent.tar.gz
+2026-12-06 03:37:56 [FAIL] Архив табылмады: /nonexistent.tar.gz
+exit=1

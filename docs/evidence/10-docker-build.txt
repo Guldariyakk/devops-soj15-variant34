@@ -1,0 +1,102 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+#1 [internal] load local bake definitions
+#1 reading from stdin 551B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 3.33kB 0.2s done
+#2 DONE 0.4s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 ...
+
+#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 DONE 3.8s
+
+#5 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.9s done
+#5 DONE 1.1s
+
+#5 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 CACHED
+
+#6 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 ...
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 DONE 1.8s
+
+#8 [internal] load .dockerignore
+#8 transferring context:
+#8 transferring context: 441B 0.2s done
+#8 DONE 0.5s
+
+#9 [internal] load build context
+#9 DONE 0.0s
+
+#10 [builder 1/4] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#10 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#10 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.5s done
+#10 DONE 0.5s
+
+#9 [internal] load build context
+#9 transferring context: 4.65kB 0.1s done
+#9 DONE 0.5s
+
+#11 [runtime 2/8] RUN apt-get update     && apt-get upgrade -y --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && groupadd --system --gid 10001 appuser     && useradd --system --uid 10001 --gid appuser --home-dir /app --no-create-home                --shell /usr/sbin/nologin appuser
+#11 CACHED
+
+#12 [runtime 3/8] WORKDIR /app
+#12 CACHED
+
+#13 [builder 2/4] WORKDIR /build
+#13 CACHED
+
+#14 [builder 3/4] COPY requirements.txt .
+#14 CACHED
+
+#15 [builder 4/4] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install --no-cache-dir --upgrade "pip==26.3"     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt     && /opt/venv/bin/python -m compileall -q /opt/venv/lib
+#15 CACHED
+
+#16 [runtime 4/8] COPY --from=builder /opt/venv /opt/venv
+#16 CACHED
+
+#17 [runtime 5/8] COPY --chown=root:root app ./app
+#17 CACHED
+
+#18 [runtime 6/8] COPY --chown=root:root wsgi.py gunicorn.conf.py ./
+#18 DONE 0.6s
+
+#19 [runtime 7/8] COPY --chown=root:root --chmod=0755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+#19 DONE 1.2s
+
+#20 [runtime 8/8] RUN python -m compileall -q /app/app /app/wsgi.py /app/gunicorn.conf.py     && mkdir -p /app/uploads     && chown appuser:appuser /app/uploads     && chmod 0750 /app/uploads     && chmod -R a-w /app/app /app/wsgi.py /app/gunicorn.conf.py
+#20 DONE 11.2s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 2.1s done
+#21 exporting manifest sha256:2ef4a06b5ad2b9e8ce4ffbe8942cfbba2f08481e7891a085ec5fc8c06ee83991 0.1s done
+#21 exporting config sha256:61f1071dd76943c5c09adc8fa57e2927388f4b729a1470d9456146dba1b2217f
+#21 exporting config sha256:61f1071dd76943c5c09adc8fa57e2927388f4b729a1470d9456146dba1b2217f 0.1s done
+#21 exporting attestation manifest sha256:bb9942ca8400726c35fd84319529998e9a47cc3b65c1b65288aa6fd41f6da31d 0.1s done
+#21 exporting manifest list sha256:ca28b4eebbec9b2797f953b34eda125c49a35792636af8f862ed1fb839b49e32
+#21 exporting manifest list sha256:ca28b4eebbec9b2797f953b34eda125c49a35792636af8f862ed1fb839b49e32 0.1s done
+#21 naming to docker.io/library/coursecheck-web:1.0.0 0.0s done
+#21 unpacking to docker.io/library/coursecheck-web:1.0.0
+#21 unpacking to docker.io/library/coursecheck-web:1.0.0 0.7s done
+#21 DONE 5.5s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.5s
+ coursecheck-web:1.0.0  Built
+docker compose build --progress=plain web  0.57s user 1.08s system 3% cpu 51.506 total
+exit=0

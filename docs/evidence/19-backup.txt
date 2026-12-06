@@ -1,0 +1,31 @@
+
+==== CourseCheck резервтік көшіру: coursecheck_backup_2026-12-06_03-38-17 ====
+
+==== 1. PostgreSQL дампы (pg_dump) ====
+2026-12-06 03:38:28 [ OK ] database.sql.gz —  12K
+2026-12-06 03:38:37 [INFO] Жазбалар: course_works=12, similarity_matches=27 (PostgreSQL 17.12)
+
+==== 2. Жүктелген файлдар (coursecheck_uploads_data) ====
+2026-12-06 03:38:49 [ OK ] uploads.tar.gz — 12 файл, 256K
+
+==== 3. Метадеректер және бақылау сомалары ====
+  afd280dcef5b9ece8cf95627f6ce8fea7ddef8b5ebdd4dc74e676bcff3244ef8  database.sql.gz
+  7af2fd38a89485743c949735d35395538088419c9cb53866d3ff5b309e07fe39  uploads.tar.gz
+  993d29dc0cdaa012cfffc584dadceaa1e7206b8ec04de5a02aefef96741cc717  uploads.sha256
+  601ec1f48cf546553f80074116fa7a614f1f3e3cf7a6dc3eb99b9675d35c4cf8  metadata.json
+
+==== 4. Архив ====
+2026-12-06 03:38:49 [ OK ] Архив: /Users/guldariyasengirbay/devops-soj15-variant34/backups/coursecheck_backup_2026-12-06_03-38-17.tar.gz (256K)
+
+==== 5. Тұтастықты тексеру ====
+2026-12-06 03:38:49 [INFO] Тұтастықты тексеру: coursecheck_backup_2026-12-06_03-38-17.tar.gz
+2026-12-06 03:38:49 [ OK ] Архивтің SHA-256 сомасы сәйкес
+2026-12-06 03:38:49 [ OK ] Ішкі файлдардың SHA-256 сомалары сәйкес (SHA256SUMS)
+2026-12-06 03:38:49 [ OK ] SQL-дамп толық ("PostgreSQL database dump complete")
+2026-12-06 03:38:49 [ OK ] Файлдар архиві: 12 файл, бақылау сомаларының тізімі сәйкес
+  metadata: жұмыстар=12 сәйкестіктер=27 файлдар=12 құрылған=2026-12-05T22:38:49Z
+2026-12-06 03:38:50 [ OK ] Резервтік көшірме тұтас және қалпына келтіруге жарамды
+
+==== 6. Ротация (соңғы 14 архив сақталады) ====
+2026-12-06 03:38:50 [ OK ] Жоюға арналған ескі архив жоқ
+2026-12-06 03:38:50 [ OK ] Резервтік көшіру сәтті аяқталды
