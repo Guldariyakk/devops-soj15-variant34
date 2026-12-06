@@ -1,0 +1,10 @@
+# actionlint (rhysd/actionlint Docker образы) — 2026-12-06 13:01:06 +0500
+$ docker run --rm --network none -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:latest -verbose
+verbose: Linting all workflow files in repository: /repo
+verbose: Detected project: /repo
+verbose: Collected 1 YAML files
+verbose: Linting .github/workflows/ci.yml
+verbose: Using project at /repo
+verbose: Found 0 parse errors in 14 ms for .github/workflows/ci.yml
+verbose: Found total 0 errors in 7867 ms for .github/workflows/ci.yml
+exit code: 0
