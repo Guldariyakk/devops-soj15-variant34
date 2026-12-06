@@ -3,6 +3,8 @@
 **СӨЖ №15 · «DevOps қолданбалы аспектілері» · жеке нұсқа №34**
 **«Курстық жұмыстардың электрондық шлюзі (Антиплагиат)»**
 
+[![CI/CD](https://github.com/Guldariyakk/devops-soj15-variant34/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Guldariyakk/devops-soj15-variant34/actions/workflows/ci.yml)
+
 CourseCheck — курстық жұмыстарды тіркейтін, файлдарын (PDF/DOCX/TXT) сақтайтын және мәтінді бұрын жүктелген
 жұмыстармен салыстырып, түпнұсқалық пайызын көрсететін веб-қосымша. Жоба DevOps тәжірибелерін көрсетеді:
 контейнерлеу, CI/CD, автотесттер, Bash-автоматтандыру, резервтік көшіру, мониторинг және DevSecOps.
@@ -76,7 +78,7 @@ flowchart LR
 Талаптар: Docker Desktop (немесе Docker Engine) және Docker Compose v2, Bash, Python 3 (тек скрипттерге).
 
 ```bash
-git clone https://github.com/<GITHUB_USER>/devops-soj15-variant34.git
+git clone https://github.com/Guldariyakk/devops-soj15-variant34.git
 cd devops-soj15-variant34
 
 # 1) Конфигурация: үлгіні көшіріп, құпия мәндерді кездейсоқ жолдармен ауыстырыңыз
