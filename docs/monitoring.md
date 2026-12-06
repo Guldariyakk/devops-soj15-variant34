@@ -53,6 +53,7 @@ docker compose --profile monitoring stop prometheus grafana   # тек мони�
 | PromQL | `coursecheck_database_up=1`, `storage_up=1`, `works_total=13`, HTTP сұраулары статус бойынша | `docs/evidence/17-prometheus-targets.txt`, `docs/screenshots/17-prometheus-query.png` |
 | Grafana | `/api/health` → `database: ok`, дереккөз health → «Successfully queried the Prometheus API», дашборд provisioning арқылы жүктелді | `docs/screenshots/17-grafana-dashboard.png` |
 | Табылған ақау | Grafana 13 бастапқы 256 МБ шекте жад таусылып іске қосылмады (`docker stats`: 255.8 MiB / 256 MiB) → шек 512 МБ-қа көтерілді | `docker-compose.yml` |
+| Табылған ақау | Grafana фонда Prometheus плагинін 13.2.7 → 13.3.2 «жаңартуға» тырысып, баяу желіде жүктеу үзілген соң плагин тіркеуден шықты (панельдерде «Plugin not registered»). Түзету: `GF_PLUGINS_PREINSTALL_AUTO_UPDATE=false`, плагин `grafana cli plugins install prometheus 13.2.7` арқылы қайта орнатылды | `docker-compose.yml`, `docs/screenshots/17-grafana-dashboard.png` |
 
 ## 5. ДҚ істен шығуын модельдеу (`./scripts/failover-test.sh`)
 
@@ -67,6 +68,6 @@ docker compose --profile monitoring stop prometheus grafana   # тек мони�
 | 5. `docker compose start db` | db 3 с ішінде `healthy`, `/health` **14 с** ішінде қайтадан 200 |
 | 6. Тексеру | `web` → `healthy`, деректер сақталды (12 = 12), басты бет 200 |
 
-Толық шығыс: `docs/evidence/24-25-failover-test.txt`; скриншоттар: `docs/screenshots/24-*.png`, `25-*.png`.
+Толық шығыс: `docs/evidence/24-25-failover-test.txt`; скриншоттар: `docs/screenshots/24-monitoring-db-down.png`, `24-error-page-db-down.png`, `25-monitoring-recovered.png` (скриншот түсіру кезінде ДҚ қайта қосылғаннан кейін `/health` 15 с ішінде 200 қайтарды).
 
 Жеке микросервистің істен шығуын анықтау тәсілдері: healthcheck күйі (`unhealthy`), `/health` HTTP 503 және `checks.<компонент>.status=error`, `coursecheck_database_up == 0` метрикасы (Prometheus/Grafana-да қызыл), логтардағы `ERROR` жазбаларының көбеюі, 5xx жауаптар үлесінің өсуі.

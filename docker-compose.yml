@@ -131,6 +131,9 @@ services:
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      # Плагиндерді фонда автоматты жаңартпау: баяу желіде жүктеу үзілсе, Prometheus плагині жоғалып кетеді
+      GF_PLUGINS_PREINSTALL_AUTO_UPDATE: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
     volumes:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
