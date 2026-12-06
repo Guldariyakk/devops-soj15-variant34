@@ -1,4 +1,4 @@
-# git branch -a (2026-12-06 13:21)
+# git branch -a (2026-12-06 13:37)
 $ git branch -a
   feature/backup
   feature/bash-automation
@@ -6,13 +6,28 @@ $ git branch -a
   feature/database
   feature/demo-data
   feature/docker
-* feature/docs
+  feature/docs
   feature/monitoring
   feature/plagiarism-check
+* feature/publication
   feature/security
   feature/testing
   feature/web-application
   main
+  remotes/origin/feature/backup
+  remotes/origin/feature/bash-automation
+  remotes/origin/feature/ci-cd
+  remotes/origin/feature/database
+  remotes/origin/feature/demo-data
+  remotes/origin/feature/docker
+  remotes/origin/feature/docs
+  remotes/origin/feature/monitoring
+  remotes/origin/feature/plagiarism-check
+  remotes/origin/feature/publication
+  remotes/origin/feature/security
+  remotes/origin/feature/testing
+  remotes/origin/feature/web-application
+  remotes/origin/main
 
 $ git for-each-ref --sort=committerdate refs/heads --format='%(refname:short)  %(objectname:short)  %(committerdate:short)  %(subject)'
 feature/database  b7c14df  2026-12-06  feat(database): add SQLAlchemy models and environment-based config
@@ -26,7 +41,8 @@ feature/bash-automation  2d74b0b  2026-12-06  feat(scripts): add deploy.sh and s
 feature/backup  ff711d1  2026-12-06  feat(backup): add pg_dump/uploads backup and safe isolated restore
 feature/monitoring  27a1476  2026-12-06  fix(monitoring): pin Grafana plugins and add dashboard/failover screenshots
 feature/security  7fc150f  2026-12-06  fix(monitoring): run Grafana with an init process
-main  0a577df  2026-12-06  Merge branch 'feature/security'
-feature/docs  0fc4480  2026-12-06  docs: add Kazakh README, technical report, defense answers and evidence
+feature/docs  0075893  2026-12-06  docs: add git history evidence and compute report git facts at build time
+feature/publication  027115f  2026-12-06  docs: add GitHub URL, CI badge and real GitHub Actions results
+main  cbf1d1c  2026-12-06  Merge branch 'feature/publication'
 
-Тармақ саны: 13
+Локалды тармақ саны: 14; GitHub: https://github.com/Guldariyakk/devops-soj15-variant34/branches
