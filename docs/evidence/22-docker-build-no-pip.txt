@@ -1,0 +1,95 @@
+# docker compose build web — pip жойылған образ (2026-12-06 12:59:08 +0500)
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+#1 [internal] load local bake definitions
+#1 reading from stdin 551B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 3.77kB 0.3s done
+#2 DONE 0.5s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 DONE 3.6s
+
+#4 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#4 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 1.4s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 33B 0.1s
+#6 transferring context: 441B 1.3s done
+#6 DONE 1.5s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [builder 1/5] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.4s done
+#8 DONE 1.0s
+
+#7 [internal] load build context
+#7 transferring context: 2.07kB 0.1s done
+#7 DONE 0.9s
+
+#9 [builder 4/5] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install --no-cache-dir --upgrade "pip==26.3"     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt     && /opt/venv/bin/python -m compileall -q /opt/venv/lib
+#9 CACHED
+
+#10 [builder 2/5] WORKDIR /build
+#10 CACHED
+
+#11 [builder 3/5] COPY requirements.txt .
+#11 CACHED
+
+#12 [runtime 4/8] COPY --from=builder /opt/venv /opt/venv
+#12 CACHED
+
+#13 [runtime 6/8] COPY --chown=root:root wsgi.py gunicorn.conf.py ./
+#13 CACHED
+
+#14 [runtime 3/8] WORKDIR /app
+#14 CACHED
+
+#15 [builder 5/5] RUN /opt/venv/bin/python -m pip uninstall -y --root-user-action=ignore pip
+#15 CACHED
+
+#16 [runtime 5/8] COPY --chown=root:root app ./app
+#16 CACHED
+
+#17 [runtime 2/8] RUN apt-get update     && apt-get upgrade -y --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && groupadd --system --gid 10001 appuser     && useradd --system --uid 10001 --gid appuser --home-dir /app --no-create-home                --shell /usr/sbin/nologin appuser
+#17 CACHED
+
+#18 [runtime 7/8] COPY --chown=root:root --chmod=0755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+#18 CACHED
+
+#19 [runtime 8/8] RUN /usr/local/bin/python -m pip uninstall -y --root-user-action=ignore pip     && python -m compileall -q /app/app /app/wsgi.py /app/gunicorn.conf.py     && mkdir -p /app/uploads     && chown appuser:appuser /app/uploads     && chmod 0750 /app/uploads     && chmod -R a-w /app/app /app/wsgi.py /app/gunicorn.conf.py
+#19 56.40 Found existing installation: pip 25.0.1
+#19 57.95 Uninstalling pip-25.0.1:
+#19 62.19   Successfully uninstalled pip-25.0.1
+#19 DONE 68.2s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 109.1s done
+#20 exporting manifest sha256:27b5a8bbe5cf125c079099e35aa56eef1048234fc56b55a50414e85e30d78090 0.2s done
+#20 exporting config sha256:3174e8b17871f734fb5238de13a1d549d63c94900245efda081baf3dbe271b65
+#20 exporting config sha256:3174e8b17871f734fb5238de13a1d549d63c94900245efda081baf3dbe271b65 0.2s done
+#20 exporting attestation manifest sha256:d37921a07c61d82961faf97a2c6b4a4f9b3c7ae6cd31b45a423e5a9e244a8837
+#20 exporting attestation manifest sha256:d37921a07c61d82961faf97a2c6b4a4f9b3c7ae6cd31b45a423e5a9e244a8837 0.3s done
+#20 exporting manifest list sha256:ab17d1b2ec8b01d5bc7d84d4e0e35a6876c695fa2bb5eed4a5a64b22da4f3308 0.1s done
+#20 naming to docker.io/library/coursecheck-web:1.0.0
+#20 naming to docker.io/library/coursecheck-web:1.0.0 0.1s done
+#20 unpacking to docker.io/library/coursecheck-web:1.0.0
+#20 unpacking to docker.io/library/coursecheck-web:1.0.0 14.1s done
+#20 DONE 129.2s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.7s
+ coursecheck-web:1.0.0  Built
+exit code: 0
+Образ: [coursecheck-web:1.0.0] id=sha256:ab17d1b2ec8b01d5bc7d84d4e0e35a6876c695fa2bb5eed4a5a64b22da4f3308 архитектура=arm64 өлшемі=71454879 байт

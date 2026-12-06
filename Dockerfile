@@ -17,6 +17,8 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir --upgrade "pip==26.3" \
     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt \
     && /opt/venv/bin/python -m compileall -q /opt/venv/lib
+# Runtime-та pip қажет емес: оны (және ішіндегі ескі setuptools/pkg_resources) алып тастаймыз
+RUN /opt/venv/bin/python -m pip uninstall -y --root-user-action=ignore pip
 
 # ---------- 2-саты: минималды runtime образы ----------
 FROM ${PYTHON_IMAGE} AS runtime
@@ -46,9 +48,11 @@ COPY --chown=root:root app ./app
 COPY --chown=root:root wsgi.py gunicorn.conf.py ./
 COPY --chown=root:root --chmod=0755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
+# Базалық образдағы жүйелік pip жойылады (Trivy: pip/setuptools осалдықтары, шабуыл беті азаяды)
 # Код тек оқу үшін (root иесі), жүктеу папкасы тек appuser-ге жазуға рұқсат
 # Bytecode алдын ала компиляцияланады: read-only контейнер жылдам іске қосылады
-RUN python -m compileall -q /app/app /app/wsgi.py /app/gunicorn.conf.py \
+RUN /usr/local/bin/python -m pip uninstall -y --root-user-action=ignore pip \
+    && python -m compileall -q /app/app /app/wsgi.py /app/gunicorn.conf.py \
     && mkdir -p /app/uploads \
     && chown appuser:appuser /app/uploads \
     && chmod 0750 /app/uploads \

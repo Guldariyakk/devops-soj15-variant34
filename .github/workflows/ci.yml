@@ -165,10 +165,12 @@ jobs:
           docker run --rm -v "$PWD:/work" -w /work "$TRIVY_IMAGE" image --input image.tar \
             --scanners vuln --format json --output trivy-image.json --quiet
 
-      - name: Trivy — Dockerfile және compose конфигурациясы
+      - name: Trivy — Dockerfile конфигурациясы (misconfiguration)
         run: |
+          # Trivy config бір нысананы қабылдайды және docker-compose форматын қолдамайды
+          mkdir -p trivy-config && cp Dockerfile trivy-config/
           docker run --rm -v "$PWD:/work" -w /work "$TRIVY_IMAGE" config --severity HIGH,CRITICAL \
-            --exit-code 1 Dockerfile docker-compose.yml
+            --exit-code 1 trivy-config
 
       - name: Trivy есебін сақтау
         if: always()
