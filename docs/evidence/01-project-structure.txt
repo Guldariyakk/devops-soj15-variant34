@@ -1,0 +1,117 @@
+# Жоба құрылымы (Git қадағалайтын файлдар негізінде), 2026-12-06 08:58
+devops-soj15-variant34/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── app/
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── api.py
+│   │   ├── health.py
+│   │   └── web.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── checker.py
+│   │   ├── similarity.py
+│   │   ├── stats.py
+│   │   ├── storage.py
+│   │   ├── text_extract.py
+│   │   └── works.py
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   ├── img/
+│   │   │   ├── favicon.svg
+│   │   │   └── logo.svg
+│   │   └── js/
+│   │       ├── app.js
+│   │       ├── charts.js
+│   │       ├── dashboard.js
+│   │       └── monitoring.js
+│   ├── templates/
+│   │   ├── errors/
+│   │   │   └── error.html
+│   │   ├── partials/
+│   │   │   ├── icons.html
+│   │   │   └── macros.html
+│   │   ├── base.html
+│   │   ├── confirm_delete.html
+│   │   ├── index.html
+│   │   ├── monitoring.html
+│   │   ├── results.html
+│   │   ├── statistics.html
+│   │   ├── upload.html
+│   │   ├── work_detail.html
+│   │   └── works.html
+│   ├── __init__.py
+│   ├── config.py
+│   ├── extensions.py
+│   ├── forms.py
+│   ├── logging_config.py
+│   ├── metrics.py
+│   └── models.py
+├── backups/
+│   ├── .gitkeep
+│   └── README.md
+├── demo_data/
+│   ├── documents/  [12 файл]
+│   ├── sources/  [9 файл]
+│   ├── manifest.json
+│   └── ui_upload_example.docx
+├── docs/
+│   ├── evidence/  [28 файл]
+│   ├── screenshots/  [20 файл]
+│   ├── architecture.md
+│   ├── architecture.mmd
+│   ├── backup-restore.md
+│   ├── defense-questions.md
+│   ├── monitoring.md
+│   └── security.md
+├── monitoring/
+│   ├── grafana/
+│   │   ├── dashboards/
+│   │   │   └── coursecheck.json
+│   │   └── provisioning/
+│   │       ├── dashboards/
+│   │       │   └── coursecheck.yml
+│   │       └── datasources/
+│   │           └── prometheus.yml
+│   └── prometheus/
+│       └── prometheus.yml
+├── scripts/
+│   ├── backup.sh
+│   ├── deploy.sh
+│   ├── failover-test.sh
+│   ├── generate_demo_docs.py
+│   ├── lib.sh
+│   ├── render_diagrams.py
+│   ├── restore.sh
+│   ├── security-audit.sh
+│   ├── seed_demo.py
+│   ├── status.sh
+│   ├── take_screenshots.py
+│   └── test.sh
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_pages_health.py
+│   ├── test_security.py
+│   ├── test_similarity.py
+│   ├── test_text_extract.py
+│   ├── test_upload.py
+│   └── test_works_api.py
+├── .dockerignore
+├── .env.example
+├── .flake8
+├── .gitignore
+├── Dockerfile
+├── README.md
+├── docker-compose.yml
+├── docker-entrypoint.sh
+├── gunicorn.conf.py
+├── pytest.ini
+├── requirements-dev.txt
+├── requirements.txt
+└── wsgi.py
+
+Барлығы: 154 файл (Git-ке қосылатын; .env, .venv, backups/*.tar.gz, uploads/ — .gitignore арқылы шығарылған)

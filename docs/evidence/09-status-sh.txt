@@ -1,0 +1,44 @@
+
+==== 1. Контейнерлер күйі (docker compose ps) ====
+SERVICE   STATE     STATUS                    PORTS
+db        running   Up 8 minutes (healthy)    
+web       running   Up 53 seconds (healthy)   127.0.0.1:8085->8000/tcp
+2026-12-06 03:37:34 [ OK ] db: healthy
+2026-12-06 03:37:35 [ OK ] web: healthy
+
+==== 2. Қосымшаның қолжетімділігі (http://localhost:8085/health) ====
+2026-12-06 03:37:36 [ OK ] HTTP 200 — қосымша жұмыс істейді
+  Жалпы күйі     : ok  (нұсқа 1.0.0, uptime 41 с)
+  Деректер қоры  : ok  latency=158.12 мс  PostgreSQL 17.12
+  Файл қоймасы   : ok  файлдар=12  бос=189104.3 МБ
+
+==== 3. PostgreSQL күйі ====
+2026-12-06 03:37:37 [ OK ] pg_isready: байланыс қабылданады
+  Курстық жұмыстар: 12
+  Тексерілгендер: 10
+  ДҚ өлшемі: 7958 kB
+  Белсенді қосылымдар: 3
+
+==== 4. Ресурстарды тұтыну (docker stats --no-stream) ====
+NAME                CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           PIDS
+coursecheck-db-1    0.00%     25MiB / 512MiB      4.88%     41kB / 44kB       8
+coursecheck-web-1   0.88%     91.73MiB / 512MiB   17.92%    17.4kB / 17.1kB   6
+
+==== 5. Docker томдары ====
+VOLUME NAME                 DRIVER
+coursecheck_postgres_data   local
+coursecheck_uploads_data    local
+
+==== 6. Соңғы 10 лог жазбасы (web) ====
+web-1  | [2026-12-06 03:36:54 +0500] [1] [INFO] Starting gunicorn 27.0.1
+web-1  | {"ts": "2026-12-05T22:36:55.101+00:00", "level": "INFO", "logger": "coursecheck", "msg": "database_ready"}
+web-1  | [2026-12-06 03:36:55 +0500] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+web-1  | [2026-12-06 03:36:55 +0500] [1] [INFO] Using worker: gthread
+web-1  | [2026-12-06 03:36:55 +0500] [15] [INFO] Booting worker with pid: 15
+web-1  | [2026-12-06 03:36:55 +0500] [16] [INFO] Booting worker with pid: 16
+
+==== 7. Қателер сүзгісі (соңғы 500 жолдағы WARNING/ERROR) ====
+2026-12-06 03:37:41 [ OK ] Қате жазбалары табылмады
+
+==== Қорытынды ====
+2026-12-06 03:37:41 [ OK ] Жүйе толық жұмыс істейді: http://localhost:8085

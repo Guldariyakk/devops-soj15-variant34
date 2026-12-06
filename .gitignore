@@ -36,3 +36,7 @@ backups/*
 node_modules/
 trivy-report*.json
 docs/report/~$*
+# Есептің алдын ала көрінісі (build_report.py --preview арқылы қайта жасалады)
+docs/report/preview.html
+docs/report/preview.pdf
+docs/screenshots/debug-*.png

@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#1f2433}
+#d{position:relative;width:1500px;height:900px;padding:0}
+.box{position:absolute;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35;text-align:center;
+border:2px solid #4f63d2;background:#eef1ff}
+.box b{display:block;font-size:15px;margin-bottom:3px}
+.zone{position:absolute;border-radius:14px;border:2px dashed #9aa3c7;background:rgba(240,243,252,.6)}
+.zone>span{position:absolute;top:6px;left:12px;font-size:13px;font-weight:bold;color:#4a5275}
+.net{position:absolute;border-radius:12px;border:2px solid #b9c2ea;background:#fafbff}
+.net>span{position:absolute;top:5px;left:10px;font-size:12px;color:#5a628a;font-weight:bold}
+.db{border-color:#2f8f5b;background:#eaf8f0}
+.vol{border-color:#b7791f;background:#fff6e6}
+.gh{border-color:#333;background:#f3f3f3}
+.mon{border-color:#c2410c;background:#fff1ea}
+.ops{border-color:#7c3aed;background:#f4efff}
+svg{position:absolute;left:0;top:0;width:1500px;height:900px;overflow:visible}
+.lbl{font-size:12px;fill:#39406a}
+.title{position:absolute;left:20px;top:10px;font-size:20px;font-weight:bold}
+.sub{position:absolute;left:20px;top:38px;font-size:13px;color:#5a628a}
+</style></head><body><div id="d">
+<div class="title">CourseCheck — Антиплагиат жүйесі: ақпараттық жүйе архитектурасы</div>
+<div class="sub">СӨЖ №15 · нұсқа №34 · Docker Compose жобасы «coursecheck» · MacBook ARM64 / Docker Desktop</div>
+
+<div class="box" style="left:20px;top:110px;width:190px">
+  <b>Пайдаланушы</b>студент / оқытушы</div>
+<div class="box" style="left:20px;top:250px;width:190px">
+  <b>Веб-браузер</b>HTML5 · CSS3 · JS<br>(CSP, CSRF токені)</div>
+
+<div class="zone" style="left:260px;top:80px;width:900px;height:800px"><span>Хост: Docker Desktop · Docker Compose</span></div>
+<div class="net" style="left:285px;top:115px;width:560px;height:330px"><span>frontend_network (bridge)</span></div>
+<div class="net" style="left:285px;top:480px;width:560px;height:200px"><span style="left:auto;right:10px">backend_network (internal: true — интернетке шығу жоқ)</span></div>
+
+<div class="box" style="left:310px;top:150px;width:300px">
+  <b>web: Flask + Gunicorn</b>python:3.12-slim · appuser (UID 10001)<br>read_only · cap_drop ALL<br>1 CPU / 512 МБ · healthcheck<br>
+  Веб-беттер · REST API /api/v1<br>/health · /health/live · /metrics</div>
+<div class="box mon" style="left:640px;top:150px;width:185px"><b>Prometheus</b>profile: monitoring<br>:9090 (127.0.0.1)</div>
+<div class="box mon" style="left:640px;top:280px;width:185px"><b>Grafana</b>profile: monitoring<br>:3000 (127.0.0.1)</div>
+<div class="box db" style="left:310px;top:520px;width:300px">
+  <b>db: PostgreSQL 17</b>postgres:17-alpine · scram-sha-256<br>порт хостқа жарияланбаған<br>healthcheck: pg_isready</div>
+
+<div class="box vol" style="left:880px;top:180px;width:250px">
+  <b>uploads_data</b>Docker Volume<br>PDF / DOCX / TXT файлдары</div>
+<div class="box vol" style="left:880px;top:540px;width:250px">
+  <b>postgres_data</b>Docker Volume<br>course_works · similarity_matches</div>
+
+<div class="box ops" style="left:285px;top:715px;width:270px">
+  <b>Bash-сценарийлер</b>deploy.sh · status.sh · test.sh<br>security-audit.sh · failover-test.sh</div>
+<div class="box ops" style="left:580px;top:715px;width:265px">
+  <b>backup.sh / restore.sh</b>pg_dump + tar + SHA-256<br>оқшауланған restore-орта</div>
+<div class="box vol" style="left:880px;top:715px;width:250px">
+  <b>backups/</b>coursecheck_backup_<br>YYYY-MM-DD_HH-MM-SS.tar.gz</div>
+
+<div class="zone" style="left:1200px;top:80px;width:280px;height:430px"><span>GitHub</span></div>
+<div class="box gh" style="left:1220px;top:120px;width:240px"><b>Git репозиторийі</b>main · feature/*</div>
+<div class="box gh" style="left:1220px;top:250px;width:240px">
+  <b>GitHub Actions CI/CD</b>Flake8 → Pytest + PostgreSQL<br>→ Docker build → compose up<br>
+  → /health smoke → Trivy</div>
+<div class="box gh" style="left:1220px;top:420px;width:240px">
+  <b>Әзірлеуші</b>git push / pull request</div>
+
+<svg><defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#39406a"/></marker></defs>
+<g stroke="#39406a" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M115,172 L115,245"/>
+<path d="M210,300 L305,230"/>
+<path d="M460,312 L460,515"/>
+<path d="M640,200 L615,200"/>
+<path d="M732,280 L732,232"/>
+<path d="M1340,415 L1340,368"/>
+<path d="M1340,248 L1340,197"/>
+<path d="M1218,330 L1180,330 L1180,100 L560,100 L560,145" stroke-dasharray="6 5"/>
+<path d="M420,712 L420,640" stroke-dasharray="6 5"/>
+<path d="M650,712 L560,640"/>
+<path d="M845,760 L875,760"/>
+</g>
+<g stroke="#b7791f" stroke-width="2" fill="none">
+<path d="M610,258 L878,258"/>
+<path d="M610,585 L878,585"/>
+<path d="M800,712 L960,262" stroke-dasharray="4 4"/>
+</g>
+<text class="lbl" x="22" y="362">HTTP 127.0.0.1:8085 → :8000</text>
+<text class="lbl" x="470" y="420">SQLAlchemy (psycopg3)</text>
+<text class="lbl" x="742" y="249">PromQL</text>
+<text class="lbl" x="652" y="134">scrape /metrics</text>
+<text class="lbl" x="980" y="94">тексерілген образ</text>
+<text class="lbl" x="1350" y="395">push / PR</text>
+<text class="lbl" x="1350" y="225">іске қосу</text>
+<text class="lbl" x="640" y="660">pg_dump</text>
+<text class="lbl" x="902" y="470">tar uploads (ro)</text>
+</svg>
+</div></body></html>

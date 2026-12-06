@@ -1,0 +1,156 @@
+
+==== 1. Docker тексерісі ====
+2026-12-06 03:36:01 [ OK ] Docker 28.3.3, Compose v2.39.2-desktop.1
+
+==== 2. Конфигурация тексерісі ====
+2026-12-06 03:36:01 [ OK ] .env Git-тен шығарылған (.gitignore)
+2026-12-06 03:36:01 [ OK ] docker-compose.yml синтаксисі дұрыс
+
+==== 3. Образды жинау ====
+#1 [internal] load local bake definitions
+#1 reading from stdin 551B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.33kB 0.0s done
+#2 DONE 0.1s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 ...
+
+#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#3 DONE 2.9s
+
+#5 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.2s done
+#5 DONE 0.2s
+
+#5 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#5 CACHED
+
+#6 [internal] load metadata for docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 DONE 0.3s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 441B 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [builder 1/4] FROM docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#9 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 4.65kB 0.1s done
+#8 DONE 0.1s
+
+#10 [runtime 4/8] COPY --from=builder /opt/venv /opt/venv
+#10 CACHED
+
+#11 [runtime 5/8] COPY --chown=root:root app ./app
+#11 CACHED
+
+#12 [builder 3/4] COPY requirements.txt .
+#12 CACHED
+
+#13 [runtime 3/8] WORKDIR /app
+#13 CACHED
+
+#14 [builder 4/4] RUN python -m venv /opt/venv     && /opt/venv/bin/pip install --no-cache-dir --upgrade "pip==26.3"     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt     && /opt/venv/bin/python -m compileall -q /opt/venv/lib
+#14 CACHED
+
+#15 [runtime 7/8] COPY --chown=root:root --chmod=0755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+#15 CACHED
+
+#16 [runtime 2/8] RUN apt-get update     && apt-get upgrade -y --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && groupadd --system --gid 10001 appuser     && useradd --system --uid 10001 --gid appuser --home-dir /app --no-create-home                --shell /usr/sbin/nologin appuser
+#16 CACHED
+
+#17 [runtime 6/8] COPY --chown=root:root wsgi.py gunicorn.conf.py ./
+#17 CACHED
+
+#18 [builder 2/4] WORKDIR /build
+#18 CACHED
+
+#19 [runtime 8/8] RUN python -m compileall -q /app/app /app/wsgi.py /app/gunicorn.conf.py     && mkdir -p /app/uploads     && chown appuser:appuser /app/uploads     && chmod 0750 /app/uploads     && chmod -R a-w /app/app /app/wsgi.py /app/gunicorn.conf.py
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers 0.0s done
+#20 exporting manifest sha256:2ef4a06b5ad2b9e8ce4ffbe8942cfbba2f08481e7891a085ec5fc8c06ee83991 0.0s done
+#20 exporting config sha256:61f1071dd76943c5c09adc8fa57e2927388f4b729a1470d9456146dba1b2217f 0.0s done
+#20 exporting attestation manifest sha256:7db6741f646fbb59a0930f023265e0335801c0ca113e84e29c91e04c62f7d08c 0.1s done
+#20 exporting manifest list sha256:c1f3b22749b45d313cc01db22a9ca35c5c01006cbc73043385c7ca96d04878fe
+#20 exporting manifest list sha256:c1f3b22749b45d313cc01db22a9ca35c5c01006cbc73043385c7ca96d04878fe 0.1s done
+#20 naming to docker.io/library/coursecheck-web:1.0.0 0.0s done
+#20 unpacking to docker.io/library/coursecheck-web:1.0.0
+#20 unpacking to docker.io/library/coursecheck-web:1.0.0 0.3s done
+#20 DONE 1.6s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.6s
+ coursecheck-web:1.0.0  Built
+2026-12-06 03:36:21 [ OK ] Образ жиналды: sha256:c1f3b22749b4
+
+==== 4. Контейнерлерді іске қосу ====
+ Container coursecheck-db-1  Running
+ Container coursecheck-web-1  Recreate
+ Container coursecheck-web-1  Recreated
+ Container coursecheck-db-1  Waiting
+ Container coursecheck-db-1  Healthy
+ Container coursecheck-web-1  Starting
+ Container coursecheck-web-1  Started
+NAME                IMAGE                                                                                               COMMAND                  SERVICE   CREATED          STATUS                            PORTS
+coursecheck-db-1    postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73   "docker-entrypoint.s…"   db        8 minutes ago    Up 7 minutes (healthy)            
+coursecheck-web-1   coursecheck-web:1.0.0                                                                               "docker-entrypoint.s…"   web       16 seconds ago   Up 2 seconds (health: starting)   127.0.0.1:8085->8000/tcp
+
+==== 5. Сервистердің дайындығын күту ====
+2026-12-06 03:36:43 [INFO] 'db' сервисі healthy күйге өткенше күтеміз (ең көбі 120 с)…
+2026-12-06 03:36:44 [ OK ] 'db' — healthy (0 с)
+2026-12-06 03:36:44 [INFO] 'web' сервисі healthy күйге өткенше күтеміз (ең көбі 180 с)…
+2026-12-06 03:37:00 [ OK ] 'web' — healthy (12 с)
+
+==== 6. /health тексерісі ====
+{
+    "checks": {
+        "application": {
+            "status": "ok"
+        },
+        "database": {
+            "engine": "postgresql",
+            "latency_ms": 48.23,
+            "status": "ok",
+            "version": "PostgreSQL 17.12"
+        },
+        "storage": {
+            "exists": true,
+            "files": 12,
+            "free_mb": 189104.5,
+            "status": "ok",
+            "total_mb": 228997.0,
+            "writable": true
+        }
+    },
+    "environment": "production",
+    "host": "5890f00ac03f",
+    "pid": 16,
+    "python": "3.12.16",
+    "service": "CourseCheck",
+    "status": "ok",
+    "timestamp": "2026-12-05T22:37:02+00:00",
+    "uptime_seconds": 7,
+    "version": "1.0.0"
+}
+2026-12-06 03:37:02 [ OK ] Қосымша жұмыс істейді
+
+==== Орналастыру аяқталды ====
+🌐 Сайт адресі:  http://localhost:8085
+   Health:        http://localhost:8085/health
+   REST API:      http://localhost:8085/api/v1/stats
+   Метрикалар:    http://localhost:8085/metrics

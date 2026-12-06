@@ -4,7 +4,7 @@
 Жүйе курстық жұмыстарды жүктеуге, авторды, тақырыпты және түпнұсқалық пайызын тіркеуге,
 файлдарды Docker Volume-да сақтауға және деректерді мұрағаттауға (backup) арналған.
 
-PNG нұсқасы: [`docs/architecture.png`](architecture.png) (бастапқы код: [`architecture.mmd`](architecture.mmd)).
+PNG нұсқасы: [`docs/architecture.png`](architecture.png) — `scripts/render_architecture.py` арқылы [`architecture.html`](architecture.html) файлынан жасалады (Mermaid бастапқы коды: [`architecture.mmd`](architecture.mmd)).
 
 ## 1. Құрамдас бөліктер сызбасы
 

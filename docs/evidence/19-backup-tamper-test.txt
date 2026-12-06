@@ -1,0 +1,15 @@
+### Бүлінген архивті анықтау тесті
+Түпнұсқа архив көшірмесі: coursecheck_backup_2026-12-06_03-38-17.tar.gz
+Архивтің 5000-байтына 4 нөлдік байт жазылды (бүлдіру модельденді)
+2026-12-06 03:40:59 [INFO] Тұтастықты тексеру: coursecheck_backup_2026-12-06_03-38-17.tar.gz
+sha256sum: WARNING: 1 computed checksum did NOT match
+2026-12-06 03:40:59 [FAIL] Архивтің SHA-256 сомасы сәйкес келмейді (бүлінген немесе өзгертілген)
+verify exit=1
+
+### Негізгі орта өзгеріссіз:
+coursecheck (негізгі) course_works=12
+DRIVER    VOLUME NAME
+local     coursecheck-restore_postgres_data
+local     coursecheck-restore_uploads_data
+local     coursecheck_postgres_data
+local     coursecheck_uploads_data
