@@ -122,6 +122,8 @@ services:
   grafana:
     image: grafana/grafana:13.2.7
     profiles: ["monitoring"]
+    # PID 1 ретінде tini: плагин орнатқыштан қалған zombie процестерді жинайды (онсыз stop қатесі болды)
+    init: true
     restart: unless-stopped
     depends_on:
       - prometheus
