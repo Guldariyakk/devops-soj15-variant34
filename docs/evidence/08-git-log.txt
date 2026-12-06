@@ -1,6 +1,14 @@
-# git log (2026-12-06 13:21)
+# git log (2026-12-06 13:37)
 $ git log --oneline --graph --all
-* 0fc4480 docs: add Kazakh README, technical report, defense answers and evidence
+*   cbf1d1c Merge branch 'feature/publication'
+|\  
+| * 027115f docs: add GitHub URL, CI badge and real GitHub Actions results
+|/  
+*   47f8d4e Merge branch 'feature/docs'
+|\  
+| * 0075893 docs: add git history evidence and compute report git facts at build time
+| * 0fc4480 docs: add Kazakh README, technical report, defense answers and evidence
+|/  
 *   0a577df Merge branch 'feature/security'
 |\  
 | * 7fc150f fix(monitoring): run Grafana with an init process
@@ -49,7 +57,4 @@ $ git log --oneline --graph --all
 |/  
 * 333740d chore: initialize CourseCheck project structure and architecture
 
-$ git log --format='%h %ad %an %s' --date=short main..feature/docs
-0fc4480 2026-12-06 Guldariya Sengirbay docs: add Kazakh README, technical report, defense answers and evidence
-
-Коммит саны (барлық тармақтар): 26
+Коммит саны (барлық тармақтар): 30

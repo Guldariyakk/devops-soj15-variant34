@@ -1,4 +1,4 @@
-# Жоба құрылымы (Git қадағалайтын файлдар негізінде), 2026-12-06 13:21
+# Жоба құрылымы (Git қадағалайтын файлдар негізінде), 2026-12-06 13:37
 devops-soj15-variant34/
 ├── .github/
 │   └── workflows/
@@ -82,6 +82,8 @@ devops-soj15-variant34/
 ├── docs/
 │   ├── evidence/
 │   │   ├── 01-project-structure.txt
+│   │   ├── 07-git-branches.txt
+│   │   ├── 08-git-log.txt
 │   │   ├── 09-deploy-sh.txt
 │   │   ├── 09-scripts-error-handling.txt
 │   │   ├── 09-status-sh.txt
@@ -90,6 +92,7 @@ devops-soj15-variant34/
 │   │   ├── 12-docker-volumes.txt
 │   │   ├── 12-volume-persistence.txt
 │   │   ├── 13-actionlint.txt
+│   │   ├── 13-github-actions.txt
 │   │   ├── 14-flake8.txt
 │   │   ├── 15-pytest-postgres.txt
 │   │   ├── 16-healthcheck.txt
@@ -129,6 +132,9 @@ devops-soj15-variant34/
 │   │   ├── 05-works-search.png
 │   │   ├── 05-works-table.png
 │   │   ├── 06-statistics.png
+│   │   ├── 09-github-repo.png
+│   │   ├── 13-github-actions-list.png
+│   │   ├── 13-github-actions.png
 │   │   ├── 16-monitoring-page.png
 │   │   ├── 17-grafana-dashboard.png
 │   │   ├── 17-prometheus-query.png
@@ -208,4 +214,4 @@ devops-soj15-variant34/
 ├── requirements.txt
 └── wsgi.py
 
-Барлығы: 178 файл (Git-ке қосылған; .env, .venv, backups/*.tar.gz, uploads/ — .gitignore арқылы шығарылған)
+Барлығы: 184 файл (Git-ке қосылған; .env, .venv, backups/*.tar.gz, uploads/ — .gitignore арқылы шығарылған)

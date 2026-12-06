@@ -33,6 +33,7 @@ FONT = "Times New Roman"
 MONO = "Courier New"
 INLINE = re.compile(r"(\*\*.+?\*\*|`.+?`)")
 FACT = re.compile(r"\{(\w+)\}")
+NUMBERED = re.compile(r"^\d+\. ")
 
 
 def substitute(text, facts):
@@ -41,6 +42,14 @@ def substitute(text, facts):
 
 
 # ----------------------------------------------------------------- мазмұнды талдау
+LIST_MARKERS = (("bullets", re.compile(r"^- ")), ("numbered", NUMBERED))
+
+
+def list_kind(line):
+    """Жол тізім элементі болса (түрі, маркер regex) қайтарады, әйтпесе None."""
+    return next(((kind, rx) for kind, rx in LIST_MARKERS if rx.match(line)), None)
+
+
 def parse(text):
     """Жеңіл белгілеу тілін блоктар тізіміне айналдыру."""
     blocks, lines, i = [], text.splitlines(), 0
@@ -70,12 +79,13 @@ def parse(text):
             blocks.append(("h2", line[3:].strip()))
         elif line.startswith("# "):
             blocks.append(("h1", line[2:].strip()))
-        elif line.startswith("- "):
+        elif list_kind(line):
+            kind, marker = list_kind(line)
             items = []
-            while i < len(lines) and lines[i].startswith("- "):
-                items.append(lines[i][2:].strip())
+            while i < len(lines) and marker.match(lines[i]):
+                items.append(marker.sub("", lines[i]).strip())
                 i += 1
-            blocks.append(("bullets", items))
+            blocks.append((kind, items))
             continue
         else:
             para = [line.strip()]
@@ -371,6 +381,15 @@ class DocxWriter:
             par.paragraph_format.first_line_indent = Cm(-0.63)
             add_inline(par, self.sub(it), size=14)
 
+    def numbered(self, items):
+        """Әдебиеттер тізімі: «1. …» түріндегі нөмірлер, солға тураланған, асылмалы шегініс."""
+        for n, it in enumerate(items, 1):
+            par = self.doc.add_paragraph()
+            fmt(par, align=WD_ALIGN_PARAGRAPH.LEFT, indent=False)
+            par.paragraph_format.left_indent = Cm(1.25)
+            par.paragraph_format.first_line_indent = Cm(-1.25)
+            add_inline(par, f"{n}.\t" + self.sub(it), size=14)
+
     def figure(self, path, caption, width="15"):
         self.fig += 1
         par = self.doc.add_paragraph()
@@ -445,7 +464,7 @@ h1.c{text-align:center;text-indent:0}.pb{break-after:page}.fig{text-align:center
 .tcap{font-size:12pt;line-height:1.15;margin:6pt 0 4pt;text-indent:0}
 table{border-collapse:collapse;margin:0 auto 6pt;font-size:12pt;line-height:1.15}
 td,th{border:1px solid #000;padding:1pt 4pt;vertical-align:top}th{background:#D9E2F3}
-ul{margin:0;padding-left:1.9cm}li{text-align:justify}
+ul{margin:0;padding-left:1.9cm}li{text-align:justify}ol.lit{margin:0;padding-left:1.25cm}ol.lit li{text-align:left}
 pre{font-family:'Courier New';font-size:8.5pt;line-height:1.15;background:#F3F4F6;margin:0 0 6pt;white-space:pre-wrap}
 code{font-family:'Courier New';font-size:12pt}.title p{text-align:center;text-indent:0}"""
 
@@ -492,6 +511,9 @@ code{font-family:'Courier New';font-size:12pt}.title p{text-align:center;text-in
 
     def bullets(self, items):
         self.out.append("<ul>" + "".join(f"<li>{self.inl(i)}</li>" for i in items) + "</ul>")
+
+    def numbered(self, items):
+        self.out.append('<ol class="lit">' + "".join(f"<li>{self.inl(i)}</li>" for i in items) + "</ol>")
 
     def figure(self, path, caption, width="15"):
         self.fig += 1

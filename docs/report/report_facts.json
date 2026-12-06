@@ -1,9 +1,9 @@
 {
   "year": "2026",
   "date": "06.12.2026",
-  "github_url": "[GitHub сілтемесі — репозиторий жарияланғаннан кейін қойылады]",
-  "ci_result": "GitHub Actions workflow файлы actionlint арқылы тексерілді (0 қате); GitHub-тағы іске қосу нәтижесі репозиторий жарияланғаннан кейін тіркеледі",
-  "ci_short": "actionlint: 0 қате; GitHub-та іске қосу — жариялаудан кейін",
+  "github_url": "https://github.com/Guldariyakk/devops-soj15-variant34",
+  "ci_result": "GitHub Actions-та `main` тармағының конвейері сәтті өтті: Flake8 — 0, Pytest — 87 passed (қамту 91 %), Docker smoke-тест, Trivy — түзетуі бар HIGH/CRITICAL 0 (`docs/evidence/13-github-actions.txt`)",
+  "ci_short": "GitHub Actions: success (2 job: lint+pytest, Docker+smoke+Trivy)",
   "audit_after": "PASS 41, WARN 1, FAIL 0",
   "trivy_after": "түзетуі бар HIGH/CRITICAL осалдықтар жоқ (қалған 229 осалдық — түзетуі әлі шықпаған Debian пакеттерінде)",
   "image_size": "323 МБ"

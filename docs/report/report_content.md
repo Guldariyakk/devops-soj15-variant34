@@ -86,7 +86,7 @@
 | `feature/demo-data`, `feature/testing` | Демо-деректер, 87 тест |
 | `feature/ci-cd`, `feature/bash-automation` | GitHub Actions, deploy/status сценарийлері |
 | `feature/backup`, `feature/monitoring`, `feature/security` | Бэкап/рестор, мониторинг, DevSecOps |
-| `feature/docs` | Құжаттама, дәлелдер, есеп |
+| `feature/docs`, `feature/publication` | Құжаттама, дәлелдер, есеп, GitHub Actions нәтижелері |
 @widths 6.5,10
 
 `.gitignore` файлы `.env`, виртуалды ортаны, жүктелген файлдарды, бэкап архивтерін және уақытша есептерді репозиторийден шығарады. Репозиторий сілтемесі: {github_url}.
@@ -196,7 +196,7 @@ docker-compose.yml файлында `web` және `db` сервистері, е
 
 Құпиялар тек `.env` файлында сақталады (рұқсат 600, `.gitignore`-да), репозиторийде тек `.env.example` үлгісі бар. Compose міндетті айнымалыларды `${VAR:?}` арқылы талап етеді, өндірістік режимде әлсіз `SECRET_KEY` болса қосымша іске қосылмайды. Контейнер non-root пайдаланушымен, тек оқуға арналған түбір файл жүйесімен, барлық Linux capabilities алынып, `no-new-privileges` режимінде жұмыс істейді. Қосымша деңгейінде CSRF, қатаң CSP, қауіпсіздік тақырыптары, файл кеңейтімі мен сигнатурасын тексеру, UUID атаулар (path traversal мүмкін емес) және параметрленген SQL сұраулары қолданылды.
 
-`security-audit.sh` бірінші іске қосылғанда Trivy базалық бейнедегі және виртуалды ортадағы pip құрамындағы setuptools 70.3.0 кітапханасынан **CVE-2025-47273 (HIGH)** осалдығын тапты (40 PASS, 1 FAIL). Runtime бейнесіне pip қажет емес болғандықтан, ол екі жерден де жойылды, бейне қайта жиналды. Қайта тексеру нәтижесі: {audit_after}; Trivy — {trivy_after}; pip-audit — белгілі осалдықтар жоқ. Trivy осалдықтар базасы баяу желіге байланысты жаңартылмағандықтан, локалды тексеріс 2026-12-02 күнгі кэштегі базамен жүргізілді; CI-да Trivy әр іске қосылғанда жаңа базамен тексереді.
+`security-audit.sh` бірінші іске қосылғанда Trivy базалық бейнедегі және виртуалды ортадағы pip құрамындағы setuptools 70.3.0 кітапханасынан **CVE-2025-47273 (HIGH)** осалдығын тапты (40 PASS, 1 FAIL). Runtime бейнесіне pip қажет емес болғандықтан, ол екі жерден де жойылды, бейне қайта жиналды. Қайта тексеру нәтижесі: {audit_after}; Trivy — {trivy_after}; pip-audit — белгілі осалдықтар жоқ. Trivy осалдықтар базасы баяу желіге байланысты жаңартылмағандықтан, локалды тексеріс 2026-12-02 күнгі кэштегі базамен жүргізілді; CI-да Trivy әр іске қосылғанда жаңа базамен тексереді: GitHub Actions-та осы осалдық `feature/security`-ке дейінгі тармақтардың конвейерін тоқтатты, ал түзетуден кейінгі `main` тармағында Trivy түзетуі бар HIGH/CRITICAL осалдық таппады.
 
 # 14 ТӘЖІРИБЕЛІК НӘТИЖЕЛЕР
 
@@ -225,19 +225,19 @@ docker-compose.yml файлында `web` және `db` сервистері, е
 
 # ПАЙДАЛАНЫЛҒАН ӘДЕБИЕТТЕР
 
-- Kim G., Humble J., Debois P., Willis J. The DevOps Handbook. 2nd ed. — Portland: IT Revolution Press, 2021. — 480 p.
-- Humble J., Farley D. Continuous Delivery. — Boston: Addison-Wesley, 2010. — 512 p.
-- Docker Documentation: Dockerfile reference, Compose file reference. — URL: https://docs.docker.com
-- GitHub Actions Documentation. — URL: https://docs.github.com/actions
-- Flask Documentation (3.1). — URL: https://flask.palletsprojects.com
-- SQLAlchemy 2.1 Documentation. — URL: https://docs.sqlalchemy.org
-- PostgreSQL 17 Documentation: pg_dump, Backup and Restore. — URL: https://www.postgresql.org/docs/17/
-- Gunicorn Documentation. — URL: https://docs.gunicorn.org
-- pytest Documentation. — URL: https://docs.pytest.org
-- Trivy Documentation. — URL: https://trivy.dev
-- Prometheus Documentation; Grafana Documentation. — URL: https://prometheus.io/docs, https://grafana.com/docs
-- OWASP Top 10 (2021); OWASP Docker Security Cheat Sheet. — URL: https://owasp.org
-- Manning C. D., Raghavan P., Schütze H. Introduction to Information Retrieval. — Cambridge University Press, 2008 (TF-IDF, косинустық ұқсастық).
+1. Kim G., Humble J., Debois P., Willis J. The DevOps Handbook. 2nd ed. — Portland: IT Revolution Press, 2021. — 480 p.
+2. Humble J., Farley D. Continuous Delivery. — Boston: Addison-Wesley, 2010. — 512 p.
+3. Docker Documentation: Dockerfile reference, Compose file reference. — URL: https://docs.docker.com
+4. GitHub Actions Documentation. — URL: https://docs.github.com/actions
+5. Flask Documentation (3.1). — URL: https://flask.palletsprojects.com
+6. SQLAlchemy 2.1 Documentation. — URL: https://docs.sqlalchemy.org
+7. PostgreSQL 17 Documentation: pg_dump, Backup and Restore. — URL: https://www.postgresql.org/docs/17/
+8. Gunicorn Documentation. — URL: https://docs.gunicorn.org
+9. pytest Documentation. — URL: https://docs.pytest.org
+10. Trivy Documentation. — URL: https://trivy.dev
+11. Prometheus Documentation; Grafana Documentation. — URL: https://prometheus.io/docs, https://grafana.com/docs
+12. OWASP Top 10 (2021); OWASP Docker Security Cheat Sheet. — URL: https://owasp.org
+13. Manning C. D., Raghavan P., Schütze H. Introduction to Information Retrieval. — Cambridge University Press, 2008 (TF-IDF, косинустық ұқсастық).
 
 @pagebreak
 @appendix
@@ -247,7 +247,11 @@ docker-compose.yml файлында `web` және `db` сервистері, е
 
 Репозиторий: {github_url}
 
-CI/CD нәтижелері: репозиторийдің «Actions» бөлімі. Жобаны іске қосу нұсқаулығы — `README.md` файлында.
+CI/CD нәтижелері: репозиторийдің «Actions» бөлімі (https://github.com/Guldariyakk/devops-soj15-variant34/actions). Жобаны іске қосу нұсқаулығы — `README.md` файлында.
+
+@figure docs/screenshots/09-github-repo.png | GitHub репозиторийінің басты беті (README және CI белгісі) | 15
+
+@figure docs/screenshots/13-github-actions.png | GitHub Actions: `main` тармағындағы конвейердің сәтті нәтижесі (екі job) | 15
 
 ## Ә қосымшасы. Архитектуралық схема
 
