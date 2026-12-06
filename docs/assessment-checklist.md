@@ -6,9 +6,9 @@
 | № | Критерий | Макс. | Мәртебе |
 |---|---|---:|---|
 | 1 | Ақпараттық жүйе архитектурасы мен байланыс сызбасы | 10 | ✅ |
-| 2 | Репозиторийді ұйымдастыру және Git (тармақтар, коммиттер) | 10 | ✅ локалды тарих · ⏳ GitHub-қа жариялау — пайдаланушы растағаннан кейін |
+| 2 | Репозиторийді ұйымдастыру және Git (тармақтар, коммиттер) | 10 | ✅ |
 | 3 | Docker және Docker Compose (томдар, желілер) | 15 | ✅ |
-| 4 | CI/CD конвейері және автотесттер | 20 | ✅ flake8 / pytest / actionlint локалды · ⏳ GitHub Actions — жариялаудан кейін |
+| 4 | CI/CD конвейері және автотесттер | 20 | ✅ |
 | 5 | Bash-автоматтандыру (deploy.sh, status.sh) | 10 | ✅ |
 | 6 | Резервтік көшіру және ДҚ-ны қалпына келтіру | 10 | ✅ |
 | 7 | Мониторинг, /health, қателер логын талдау | 10 | ✅ |
@@ -29,7 +29,7 @@
 * **Файлдар:** `.gitignore`, `README.md`, `feature/*` тармақтары, `main`.
 * **Тексеру:** `git branch -a`, `git log --oneline --graph --all`.
 * **Дәлел:** `docs/evidence/07-git-branches.txt`, `docs/evidence/08-git-log.txt`, `docs/screenshots/09-github-repo.png`.
-* **Нақты нәтиже:** 13 тармақ (`main` + 12 `feature/*`), әр функционалдық бөлік жеке тармақта жасалып, `main`-ге `--no-ff` арқылы біріктірілген; коммиттер Conventional Commits стилінде. Нақты тарих — `08-git-log.txt`. GitHub-қа жариялау пайдаланушының растауын күтеді.
+* **Нақты нәтиже:** 13 тармақ (`main` + 12 `feature/*`), әр функционалдық бөлік жеке тармақта жасалып, `main`-ге `--no-ff` арқылы біріктірілген; коммиттер Conventional Commits стилінде. Нақты тарих — `08-git-log.txt`. Репозиторий: https://github.com/Guldariyakk/devops-soj15-variant34 (барлық тармақтар жүктелген).
 
 ## 3. Docker және Docker Compose — 15 балл
 
@@ -42,7 +42,7 @@
 * **Файлдар:** `.github/workflows/ci.yml`, `tests/` (87 тест), `pytest.ini`, `.flake8`, `scripts/test.sh`.
 * **Тексеру:** `./scripts/test.sh`; GitHub → Actions бөлімі.
 * **Дәлел:** `docs/evidence/13-actionlint.txt` (workflow синтаксисі: 0 қате), `14-flake8.txt` (0 ескерту), `15-pytest-postgres.txt` (87 passed, coverage 91%), `docs/evidence/13-github-actions.txt`, `docs/screenshots/13-github-actions.png`.
-* **Нақты нәтиже:** flake8 — 0 ескерту; pytest (PostgreSQL 17) — 87 passed, coverage 91%; actionlint — 0 қате. GitHub Actions-тағы іске қосу нәтижесі репозиторий жарияланғаннан кейін осында жазылады.
+* **Нақты нәтиже:** GitHub Actions, `main` (run 47627591718) — **success**: Flake8 0 ескерту, Pytest 87 passed (coverage 91%), Docker build, `/health` және API smoke-тесті, non-root (UID 10001), Trivy — түзетуі бар HIGH/CRITICAL 0, Dockerfile misconfig 0. `feature/security`-ке дейінгі 4 тармақта Trivy CVE-2025-47273 тауып, конвейерді тоқтатты (қауіпсіздік қақпасы жұмыс істейді). Локалды: flake8 0, pytest 87 passed, actionlint 0 қате.
 
 ## 5. Bash-автоматтандыру — 10 балл
 

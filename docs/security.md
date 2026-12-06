@@ -59,3 +59,9 @@ runtime сатысында жүйеден жойылды (`Dockerfile`). Нәт�
 Тексеру кезінде `ci.yml` ішіндегі `trivy config Dockerfile docker-compose.yml` қадамының қате екені анықталды:
 Trivy `config` бір ғана нысананы қабылдайды және docker-compose форматын қолдамайды. Қадам Dockerfile-ды бөлек
 папкада сканерлейтіндей түзетілді (`docs/evidence/13-actionlint.txt` — 0 қате).
+
+**GitHub Actions-тағы нәтиже.** Репозиторий жарияланғаннан кейін CI барлық тармақтарда іске қосылды
+(`docs/evidence/13-github-actions.txt`). `feature/ci-cd`, `feature/bash-automation`, `feature/backup`,
+`feature/monitoring` тармақтарында (pip әлі жойылмаған нұсқа) Trivy қадамы CVE-2025-47273 (HIGH, түзетуі бар)
+осалдығын тауып, конвейерді тоқтатты. Түзетуі бар `feature/security`, `feature/docs` және `main` тармақтарында конвейер
+сәтті өтті: Trivy түзетуі бар HIGH/CRITICAL осалдық таппады, Dockerfile конфигурациясында қате жоқ.

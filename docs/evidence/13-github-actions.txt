@@ -1,0 +1,140 @@
+# GitHub Actions нәтижелері (2026-12-06 13:34), репозиторий: https://github.com/Guldariyakk/devops-soj15-variant34
+$ gh run list --limit 10
+failure  feature/monitoring       27a1476  push  run 47627604628
+failure  feature/bash-automation  2d74b0b  push  run 47627604440
+success  feature/docs             0075893  push  run 47627604420
+success  feature/security         7fc150f  push  run 47627604267
+failure  feature/ci-cd            97954c1  push  run 47627604132
+failure  feature/backup           ff711d1  push  run 47627603889
+success  main                     47f8d4e  push  run 47627591718
+
+$ gh run view 47627591718   # main тармағы (Merge branch 'feature/docs')
+URL: https://github.com/Guldariyakk/devops-soj15-variant34/actions/runs/47627591718
+Нәтиже: success
+== Lint және автотесттер (Flake8 + Pytest + PostgreSQL) (success)
+   success  Set up job
+   success  Initialize containers
+   success  1. Checkout репозиторийі
+   success  2. Python 3.12 орнату
+   success  3. Тәуелділіктерді орнату
+   success  4. Flake8 (linting)
+   success  5. PostgreSQL қолжетімділігін тексеру
+   success  6. Pytest (интеграциялық тесттер PostgreSQL-мен)
+   success  Тест есептерін сақтау
+   success  Post 2. Python 3.12 орнату
+   success  Post 1. Checkout репозиторийі
+   success  Stop containers
+   success  Complete job
+== Docker build, /health smoke-тест және Trivy (success)
+   success  Set up job
+   success  Checkout репозиторийі
+   success  Docker Buildx орнату
+   success  CI үшін .env жасау (кездейсоқ құпиялар, Git-ке түспейді)
+   success  7. Docker образын жинау
+   success  8. Контейнерлерді іске қосу (web + db)
+   success  9. /health тексерісі және smoke-тест
+   success  Қауіпсіздік тексерісі (non-root, порттар)
+   success  Контейнер логтары
+   success  10. Trivy — образ осалдықтарын сканерлеу (HIGH/CRITICAL, түзетуі бар)
+   success  Trivy — Dockerfile конфигурациясы (misconfiguration)
+   success  Trivy есебін сақтау
+   success  Тазалау
+   success  Post Docker Buildx орнату
+   success  Post Checkout репозиторийі
+   success  Complete job
+
+$ gh run view 47627591718 --log   # негізгі нәтиже жолдары ғана (grep)
+[Lint және автотесттер …] postgres service is healthy.
+[Lint және автотесттер …] 0
+[Lint және автотесттер …] TOTAL                           1024     96    91%
+[Lint және автотесттер …] ============================== 87 passed in 9.64s ==============================
+[Docker build, /health …] Complete job name: Docker build, /health smoke-тест және Trivy
+[Docker build, /health …] sed -i "s/^API_TOKEN=.*/API_TOKEN=$(openssl rand -hex 24)/" .env
+[Docker build, /health …] #11 3.710 useradd warning: appuser's uid 10001 is greater than SYS_UID_MAX 999
+[Docker build, /health …] HEALTHCHECK &{["CMD" "python" "-c" "import s…   0B
+[Docker build, /health …] USER appuser:appuser                            0B
+[Docker build, /health …] coursecheck-db-1    postgres:17.12-alpine3.24@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73   "docker-entrypoint.s…"   db        12 seconds ago   Up 11 seconds (healthy)
+[Docker build, /health …] printf 'Docker контейнерлері қосымшаны оқшауланған ортада іске қосады. Docker Compose сервистерді басқарады және томдар деректерді сақтайды.' > smoke.txt
+[Docker build, /health …] curl -fsS -H "X-API-Key: ${API_TOKEN}" \
+[Docker build, /health …] --form-string topic="CI/CD smoke тесті" --form-string discipline="DevOps" \
+[Docker build, /health …] -F file=@smoke.txt http://localhost:8085/api/v1/works | python3 -m json.tool
+[Docker build, /health …] "status": "ok"
+[Docker build, /health …] "original_filename": "smoke.txt",
+[Docker build, /health …] "topic": "CI/CD smoke \u0442\u0435\u0441\u0442\u0456",
+[Docker build, /health …] docker compose exec -T web id -u | grep -qx 10001
+[Docker build, /health …] uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+[Docker build, /health …] 8000/tcp -> 127.0.0.1:8085
+
+$ gh run view 47627591718 --log   # Trivy қадамдарының кестелері (--severity HIGH,CRITICAL --ignore-unfixed)
+  INFO	Detected OS	family="debian" version="13.8"
+  Report Summary
+  ┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+  │                                      Target                                      │    Type    │ Vulnerabilities │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ image.tar (debian 13.8)                                                          │   debian   │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/blinker-1.9.0.dist-info/METADATA           │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA             │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/flask-3.1.3.dist-info/METADATA             │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/flask_sqlalchemy-3.1.1.dist-info/METADATA  │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/flask_wtf-1.3.0.dist-info/METADATA         │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/gunicorn-27.0.1.dist-info/METADATA         │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/itsdangerous-2.2.0.dist-info/METADATA      │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA            │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/lxml-6.2.1.dist-info/METADATA              │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/markupsafe-3.0.4.dist-info/METADATA        │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/prometheus_client-0.26.0.dist-info/METADA- │ python-pkg │        0        │
+  │ TA                                                                               │            │                 │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/psycopg-3.3.9.dist-info/METADATA           │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/psycopg_binary-3.3.9.dist-info/METADATA    │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/pypdf-7.2.0.dist-info/METADATA             │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/python_docx-1.2.0.dist-info/METADATA       │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/sqlalchemy-2.1.10.dist-info/METADATA       │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/METADA- │ python-pkg │        0        │
+  │ TA                                                                               │            │                 │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/werkzeug-3.1.9.dist-info/METADATA          │ python-pkg │        0        │
+  ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+  │ opt/venv/lib/python3.12/site-packages/wtforms-3.3.2.dist-info/METADATA           │ python-pkg │        0        │
+  └──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+  INFO	[misconfig] Misconfiguration scanning is enabled
+  Report Summary
+  ┌────────────┬────────────┬───────────────────┐
+  │   Target   │    Type    │ Misconfigurations │
+  ├────────────┼────────────┼───────────────────┤
+  │ Dockerfile │ dockerfile │         0         │
+  └────────────┴────────────┴───────────────────┘
+
+# feature/security-ке дейінгі тармақтар: Trivy образ сканерлеуі қадамы құлады
+$ gh run view 47627604132 --log-failed | grep -E 'Total|CVE-'   # feature/ci-cd
+  Total: 1 (HIGH: 1, CRITICAL: 0)
+  │ setuptools │ CVE-2025-47273 │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools │
+$ gh run view 47627604440 --log-failed | grep -E 'Total|CVE-'   # feature/bash-automation
+  Total: 1 (HIGH: 1, CRITICAL: 0)
+  │ setuptools │ CVE-2025-47273 │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools │
+$ gh run view 47627603889 --log-failed | grep -E 'Total|CVE-'   # feature/backup
+  Total: 1 (HIGH: 1, CRITICAL: 0)
+  │ setuptools │ CVE-2025-47273 │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools │
+$ gh run view 47627604628 --log-failed | grep -E 'Total|CVE-'   # feature/monitoring
+  Total: 1 (HIGH: 1, CRITICAL: 0)
+  │ setuptools │ CVE-2025-47273 │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools │
+
+Түсіндірме: CVE-2025-47273 (setuptools 70.3.0, pip ішіне енгізілген) feature/security тармағында pip-ті runtime
+образынан алып тастау арқылы түзетілді (коммит 600eb53). Сондықтан main, feature/security, feature/docs конвейерлері
+сәтті өтті, ал одан бұрынғы тармақтарда Trivy қадамы осалдықты тауып, конвейерді әдейі тоқтатты.
